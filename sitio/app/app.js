@@ -5,52 +5,79 @@
   const { useState, useRef, useEffect } = React;
   const U = window.UphillSpaceApp;
 
-  const HOY = '2027-01-18';
-  const PROGRAMA = 'Fuerza B1';
+  const HOY = '2027-01-20';
+  const PROGRAMA = 'Verano B1';
 
-  // [nombre, series, reps, kg, descanso en segundos, extras]. Un grupo de dos se alterna.
+  // Cada bloque es [título, ejercicios]. Cada ejercicio es [nombre, series, reps, extras].
+  // extras: kg (uno, o uno por serie), seg, rpe, descanso en segundos, nota, filmar, ultima y devolucion.
+  // Las cargas son inventadas.
   const SEMANA = [
     {
-      nombre: 'Sesión 1 · Máximo tren inferior',
-      nota: 'Hoy manda el RPE. Si la última serie de front squat te queda fácil, subí la carga y anotalo.',
-      grupos: [
-        [['Front squat', 4, 3, 100, 180, {
-          video: true, rpe: true, ultima: { fecha: '11 ene', series: [[3, 90, 7], [3, 95, 7], [3, 95, 8], [3, 97.5, 8]] },
-          devolucion: 'Bien ahí. La próxima arrancamos en 102,5 y mantené los codos altos al salir de abajo.',
-        }]],
-        [['Clean pull desde el piso', 4, 3, 90, 120, { nota: 'Marcá cada posición y controlá la bajada.' }]],
-        [['Prensa a una pierna', 3, 8, 70, null, {}], ['Curl de isquios', 3, 10, 40, 90, {}]],
-        [['Elevación de gemelos', 3, 12, 60, 60, {}]],
+      nombre: 'Sesión 1 · HSPU + Full Body Strength',
+      bloques: [
+        ['Activación', [
+          ['Inchworms', 2, 5, {}],
+          ['Hollow Rock', 2, 8, {}],
+          ['Pike Push Up', 2, 5, {}],
+        ]],
+        ['HSPU', [
+          ['Box Handstand Plate Walk', 3, null, { seg: 25, descanso: 60, nota: 'Es una activación, busca llevar la cadera hacia la línea de las manos.' }],
+          ['Strict Handstand Push Up', 5, 3, { rpe: 6, descanso: 120, nota: 'Series cortas: dejá en reserva la mitad de las reps que podrías hacer (si podés 6, hacé 3). Nunca al fallo: la idea es acumular reps limpias, no llegar al máximo.' }],
+          ['Wall Facing Handstand Hold', 5, null, { seg: 30, filmar: true }],
+        ]],
+        ['Fuerza secundaria', [
+          ['Barbell Seal Row', 4, '6–15', { kg: 40, rpe: '8–10' }],
+          ['Offset Barbell Single Leg Deadlift', 4, 8, { kg: 35, rpe: 7 }],
+        ]],
+        ['Accesorios', [
+          ['Barbell Skullcrusher', 4, 12, { kg: 25, rpe: 8 }],
+          ['Dumbbell Lateral Flexion', 3, 8, { kg: 18, rpe: 7 }],
+        ]],
       ],
     },
     {
-      nombre: 'Sesión 2 · Tren superior',
-      nota: 'Acá buscamos volumen. Llegá cerca del fallo, con control en todo el recorrido.',
-      grupos: [
-        [['Press inclinado con mancuernas', 4, 8, 26, 120, { rpe: true }]],
-        [['Fondos con lastre', 3, 8, 10, 120, {}]],
-        [['Jalón al pecho', 3, 10, 55, null, {}], ['Aperturas en polea', 3, 12, 15, 90, {}]],
-        [['Elevaciones laterales', 3, 12, 8, null, {}], ['Extensión de tríceps', 3, 12, 20, 60, {}]],
+      nombre: 'Sesión 2 · Clean & Jerk + Full Body Strength',
+      bloques: [
+        ['Core', [
+          ['Feet Elevated Stir The Pot', 2, 6, {}],
+          ['Good Morning', 2, 8, { kg: 20, nota: 'Liviano: es activación de cadena posterior.' }],
+        ]],
+        ['Pliometría', [
+          ['Single Leg Broad Jump', 3, 3, { descanso: 90, nota: 'No es entrada en calor: es un estímulo en sí mismo. Saltos simples al máximo, con un aterrizaje firme en una pierna.' }],
+          ['Depth Jump', 4, 3, { descanso: 120, nota: 'Cajón de 30–40 cm. Caé y rebotá lo más rápido y alto que puedas: el contacto con el piso tiene que ser cortísimo. Si el rebote se pone lento, cortá la serie.' }],
+        ]],
+        ['Oly', [
+          ['Clean & Jerk', 5, 2, {
+            kg: [45, 50, 55, 55, 60], rpe: 7, descanso: 150,
+            nota: 'Cada rep es 1 clean + 1 jerk. Subí la carga serie a serie (rampa). Priorizá la técnica: filmá la última serie.',
+            ultima: { fecha: '13 ene', series: [[2, 40, 5], [2, 45, 6], [2, 50, 6], [2, 50, 6], [2, 52.5, 6]] },
+            devolucion: 'Bien ahí. La próxima arrancá en 47,5 y mantené el mismo ritmo de subida.',
+          }],
+        ]],
+        ['Fuerza principal', [
+          ['Barbell Front Rack Reverse Lunge', 4, 6, { kg: 35, rpe: 7, descanso: 120 }],
+          ['Weighted Chin Up', 4, '4–12', { kg: [7.5, 7.5, 0, 0], rpe: '8–10', descanso: 150, nota: 'Las 2 primeras series con lastre y pesadas (RPE 8). Las 2 últimas sin lastre y al fallo: si pasás las reps marcadas, anotá las que hiciste.' }],
+        ]],
+        ['Fuerza secundaria', [
+          ['Seated Barbell Calf Raise', 3, 10, { seg: 3, kg: 40, rpe: 8, descanso: 60 }],
+          ['Pull Up Lock Off Leg Raises', 4, 6, { rpe: 7, descanso: 60 }],
+        ]],
       ],
     },
     {
-      nombre: 'Sesión 3 · Dinámico tren inferior',
-      nota: 'Todo rápido y prolijo. Si la barra se pone lenta, cortá la serie ahí.',
-      grupos: [
-        [['Hang power clean', 5, 2, 65, 120, { rpe: true }]],
-        [['Swing con kettlebell', 3, 10, 24, null, {}], ['Salto al cajón', 3, 4, null, 90, { nota: 'Caída suave. Bajá del cajón con un paso.' }]],
-        [['Sentadilla lateral', 3, 8, 16, 90, {}]],
-        [['Extensión de cuádriceps', 3, 12, 45, null, {}], ['Plancha Copenhague', 3, 8, null, 60, {}]],
-      ],
-    },
-    {
-      nombre: 'Sesión 4 · Máximo tren superior',
-      nota: 'Tomate los descansos completos en los dos primeros ejercicios.',
-      grupos: [
-        [['Press de banca agarre cerrado', 4, 3, 80, 180, { rpe: true }]],
-        [['Dominadas con lastre', 4, 4, 15, 150, { rpe: true }]],
-        [['Remo con barra', 3, 8, 60, 90, {}]],
-        [['Press Arnold', 3, 10, 14, null, {}], ['Curl de bíceps', 3, 10, 12, 60, {}]],
+      nombre: 'Sesión 3 · Upper Body Hypertrophy',
+      bloques: [
+        ['Fuerza / hipertrofia', [
+          ['Incline Dumbbell Bench Press', 4, 10, { kg: 24, rpe: 8, descanso: 90 }],
+          ['Cable Lat Pulldown Supinated Grip', 4, 10, { kg: 50, rpe: 8, descanso: 90 }],
+          ['Weighted Push Up', 4, 10, { kg: 12.5, rpe: 8, descanso: 90 }],
+          ['Bent Over Dumbbell Rear Delt Fly', 4, 15, { kg: 8, rpe: 8, descanso: 60 }],
+          ['Chest Supported Dumbbell Lateral Raises', 4, 15, { kg: 7, rpe: 8, descanso: 60 }],
+          ['Back to Wall Barbell Biceps Curl', 4, 12, { kg: 22.5, rpe: 8, descanso: 60 }],
+        ]],
+        ['Core', [
+          ['Single Arm Barbell Farmer Carry', 3, null, { seg: 35, kg: 30, rpe: 7, descanso: 60 }],
+        ]],
       ],
     },
   ];
@@ -59,57 +86,66 @@
   const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
   const fechaDe = (i) => new Date(Date.UTC(2027, 0, 11 + i)).toISOString().slice(0, 10);
   const fechaLarga = (f) => DIAS[new Date(f + 'T00:00:00Z').getUTCDay()] + ' · ' + Number(f.slice(8)) + ' ene 2027';
-  const LUGAR = { 0: 0, 1: 1, 2: 2, 4: 3 }; // lunes, martes, miércoles y viernes
+  const LUGAR = { 0: 0, 2: 1, 4: 2 }; // lunes, miércoles y viernes
+
+  const tope = (v) => (v == null ? '' : String(v).split('–').pop()); // en un rango, el máximo
 
   const armar = (sesion, hecha) => {
     let n = 0;
-    return sesion.grupos.map((g, gi) => g.map(([nombre, s, reps, kg, descanso, extra], i) => ({
-      n: ++n, nombre, s, reps, kg, descanso, ...extra,
-      letra: String.fromCharCode(65 + gi) + (g.length > 1 ? i + 1 : ''),
-      modo: 'reps' + (kg == null ? '' : '-carga') + (extra.rpe ? '-rpe' : ''),
-      comentario: '',
-      series: Array.from({ length: s }, () => ({ reps: String(reps), carga: kg == null ? '' : num(kg), rpe: hecha && extra.rpe ? '8' : '', estado: hecha ? 'ok' : 'por' })),
-    })));
+    return sesion.bloques.map(([titulo, ejercicios]) => ({
+      titulo,
+      ejercicios: ejercicios.map(([nombre, s, reps, extra]) => {
+        const cargas = extra.kg == null ? [] : [].concat(extra.kg);
+        return {
+          ...extra, n: ++n, letra: String.fromCharCode(64 + n), nombre, s, reps, cargas,
+          modo: [reps != null && 'reps', extra.seg && 'tiempo', cargas.length && 'carga', extra.rpe && 'rpe'].filter(Boolean).join('-'),
+          comentario: '',
+          series: Array.from({ length: s }, (_, i) => ({
+            reps: tope(reps), tiempo: tope(extra.seg), carga: cargas.length ? num(cargas[i] ?? cargas[0]) : '',
+            rpe: hecha ? tope(extra.rpe) : '', estado: hecha ? 'ok' : 'por',
+          })),
+        };
+      }),
+    }));
   };
 
   const inicial = {};
   for (let i = 0; i < 21; i++) {
     const s = SEMANA[LUGAR[i % 7]];
-    const hecha = i < 7;
-    if (s) inicial[fechaDe(i)] = { nombre: s.nombre, nota: s.nota, grupos: armar(s, hecha), completada: hecha };
+    const hecha = fechaDe(i) < HOY;
+    if (s) inicial[fechaDe(i)] = { nombre: s.nombre, bloques: armar(s, hecha), completada: hecha };
   }
 
-  const lista = (sesion) => sesion.grupos.flat();
+  const lista = (sesion) => sesion.bloques.flatMap((b) => b.ejercicios);
   const contar = (ejs) => {
     const series = ejs.flatMap((e) => e.series);
     return { total: series.length, hechas: series.filter((x) => x.estado === 'ok').length };
   };
 
-  function Video({ nombre }) {
-    const [ver, setVer] = useState(false);
-    return h('button', { type: 'button', className: 'video', onClick: () => setVer(!ver), 'aria-label': (ver ? 'Cerrar' : 'Ver') + ' video: ' + nombre },
-      ver ? h('video', { src: '../vid/sentadilla.mp4', autoPlay: true, muted: true, loop: true, playsInline: true })
-        : [h('img', { key: 'img', src: 'frontal.jpg', alt: '' }), h('i', { key: 'i', 'aria-hidden': true }, '▶')]);
-  }
-
-  const Nota = ({ texto }) => h('div', { className: 'nota' }, h(U.MetaLabel, null, 'Nota del coach'), h('p', null, texto));
+  const Nota = ({ titulo = 'Nota del coach', texto }) => h('div', { className: 'nota' }, h(U.MetaLabel, null, titulo), h('p', null, texto));
 
   function Ejercicio({ e, cambiar }) {
     const { hechas, total } = contar([e]);
     const completo = hechas === total;
     const serie = (i, parche) => cambiar({ series: e.series.map((x, j) => (j === i ? { ...x, ...parche } : x)) });
-    const texto = { texto: '×', tipo: 'separador' };
-    const partes = [{ texto: String(e.s), tipo: 'numero' }, texto, { texto: String(e.reps), tipo: 'numero' }];
-    if (e.kg != null) partes.push({ texto: '·', tipo: 'separador' }, { texto: num(e.kg) + ' kg', tipo: 'numero' });
-    const frase = `${e.s} series de ${e.reps} repeticiones` + (e.kg != null ? `, con ${num(e.kg)} kg` : '');
+    const por = { texto: '×', tipo: 'separador' };
+    const punto = { texto: '·', tipo: 'separador' };
+    const kilos = e.cargas.map(num).join('/') + ' kg';
+    const partes = [{ texto: String(e.s), tipo: 'numero' }];
+    if (e.reps != null) partes.push(por, { texto: String(e.reps), tipo: 'numero' });
+    if (e.seg) partes.push(por, { texto: e.seg + ' s', tipo: 'numero' });
+    if (e.cargas.length) partes.push(punto, { texto: kilos, tipo: 'numero' });
+    if (e.rpe) partes.push(punto, { texto: 'RPE ' + e.rpe, tipo: 'chico' });
+    const frase = `${e.s} series de ` + (e.reps == null ? `${e.seg} segundos` : `${e.reps} repeticiones` + (e.seg ? ` de ${e.seg} segundos` : ''))
+      + (e.cargas.length ? `, con ${kilos}` : '');
     return h(U.EjercicioCard, { n: e.n, letra: e.letra, nombre: e.nombre, completo },
-      e.video && h(Video, { nombre: e.nombre }),
       e.nota && h(Nota, { texto: e.nota }),
+      e.filmar && h(Nota, { titulo: 'Filmar', texto: 'Filmá este ejercicio y mandale el video a tu coach.' }),
       h(U.LineaDosis, { partes, frase }),
       h('div', { className: 'filas' },
         h(U.FilaSerie, { n: 0, cabecera: true, modo: e.modo }),
         e.series.map((x, i) => h(U.FilaSerie, {
-          key: i, n: i + 1, modo: e.modo, reps: x.reps, carga: x.carga, rpe: x.rpe, estado: x.estado,
+          key: i, n: i + 1, modo: e.modo, reps: x.reps, tiempo: x.tiempo, carga: x.carga, rpe: x.rpe, estado: x.estado,
           onCambio: (campo, valor) => serie(i, { [campo]: valor }),
           onConfirmar: () => serie(i, { estado: x.estado === 'ok' ? 'por' : 'ok' }),
         }))),
@@ -121,16 +157,14 @@
 
   function Sesion({ sesion, fecha, cambiar, volver, terminar }) {
     const { hechas, total } = contar(lista(sesion));
-    const cambiarEj = (n) => (parche) => cambiar({ grupos: sesion.grupos.map((g) => g.map((e) => (e.n === n ? { ...e, ...parche } : e))) });
+    const cambiarEj = (n) => (parche) => cambiar({ bloques: sesion.bloques.map((b) => ({ ...b, ejercicios: b.ejercicios.map((e) => (e.n === n ? { ...e, ...parche } : e)) })) });
     return h(React.Fragment, null,
       h(U.ResumenProgreso, { hechas, total, onVolver: volver }),
       h('main', { className: 'scroll' }, h('div', { className: 'pila' },
         h('div', null, h('h1', { style: { fontSize: 20, fontWeight: 700, lineHeight: 1.2 } }, sesion.nombre), h('span', { className: 'chico' }, fechaLarga(fecha))),
-        h(Nota, { texto: sesion.nota }),
-        sesion.grupos.map((g, i) => {
-          const tarjetas = g.map((e) => h(Ejercicio, { key: e.n, e, cambiar: cambiarEj(e.n) }));
-          return g.length > 1 ? h(U.GrupoSuperserie, { key: i, letra: String.fromCharCode(65 + i) }, tarjetas) : tarjetas;
-        }),
+        sesion.bloques.map((b) => h(React.Fragment, { key: b.titulo },
+          h(U.MetaLabel, null, b.titulo),
+          b.ejercicios.map((e) => h(Ejercicio, { key: e.n, e, cambiar: cambiarEj(e.n) })))),
         h('span', { className: 'chico' }, hechas < total ? `${hechas} de ${total} series cargadas. Las que falten quedan como no hechas.` : `${total} de ${total} series cargadas.`),
         h(U.Button, { variant: sesion.completada ? 'secondary' : 'primary', size: 'lg', className: 'w-full', onClick: terminar }, sesion.completada ? 'reabrir' : 'marcar completada'))));
   }
@@ -149,7 +183,7 @@
             h('div', { className: 'foto' }, h('img', { src: 'roca.jpg', alt: '' }), h('div', null, h('b', null, PROGRAMA), h('span', null, fechaLarga(dia)))),
             h('div', { className: 'lista' },
               h('header', null, s.nombre, h('span', { className: s.completada ? 'completada' : '' }, s.completada ? '✓ completada' : '· planificada')),
-              s.grupos.map((g) => g.map((e) => h('p', { key: e.n, className: g.length > 1 ? 'par' : '' }, h('b', null, e.letra), e.nombre)))),
+              lista(s).map((e) => h('p', { key: e.n }, h('b', null, e.letra), e.nombre))),
             h('div', { style: { padding: '2px 16px 14px' } }, h(U.Button, { variant: 'primary', size: 'lg', className: 'w-full', onClick: abrir },
               s.completada ? 'ver sesión' : contar(lista(s)).hechas ? 'seguir' : 'empezar'))))));
   }
