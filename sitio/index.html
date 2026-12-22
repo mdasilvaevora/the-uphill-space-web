@@ -74,7 +74,8 @@ dt{font-size:14px;opacity:.8}
 @media(max-width:920px){.me{grid-template-columns:minmax(0,1fr)!important}.me img{max-width:600px}}
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,52px);margin-top:clamp(40px,5vw,72px)}.climb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}.climb video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.climb .wide{aspect-ratio:16/9}.climb .res{font-size:clamp(22px,2.7vw,38px);line-height:1.3}
 .bw{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,.8fr);align-items:start;gap:16px}.bw img,.bw video{display:block;width:100%;height:auto;object-fit:cover}.bw img{aspect-ratio:1500/893}.bw video{aspect-ratio:4/5}.duo .res{margin:0}
-.src{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;bottom:0}
+.film{position:fixed;inset:0;z-index:-1;width:100%;height:100vh;height:100lvh;object-fit:cover;pointer-events:none;visibility:hidden}
+video::-webkit-media-controls-start-playback-button{display:none!important}
 .gym video{display:block;width:100%;height:min(92vh,56.25vw);object-fit:cover}
 .phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:clamp(36px,5vw,64px)}
 .phones figure{margin:0}.phones img{display:block;width:100%;height:auto;border:8px solid var(--rock);border-radius:34px;background:var(--rock)}
@@ -286,15 +287,15 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 const $=i=>document.getElementById(i),cv=$('map'),g=cv.getContext('2d');
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
-const img=src=>{const i=new Image();i.onload=()=>dirty=true;i.src=src;return i};
 let W=0,H=0,VH=0,D=1,dirty=true,last=0,y=scrollY,mx=0,my=0,px=0,py=0,pow=0,S={};
-// videos de dron: vertical en celular, horizontal en computadora; si no arrancan, queda su primer cuadro
+// videos de dron: vertical en celular, horizontal en computadora; si no arrancan, queda su primer cuadro.
+// Se reproducen directo, detrás del lienzo: copiarlos cuadro por cuadro al lienzo los traba.
 const tall=innerWidth<innerHeight;
 function film(name){
-  const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.className='src';v.setAttribute('aria-hidden','true');document.body.append(v);
-  return{v,still:img('vid/'+name+'.jpg'),load(){if(calm||v.src)return;v.src='vid/'+name+'.mp4';if(v.requestVideoFrameCallback){const f=()=>{dirty=true;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}},get im(){return v.readyState>1&&v.currentTime>0?v:this.still}};
+  const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.className='film';v.poster='vid/'+name+'.jpg';v.setAttribute('aria-hidden','true');cv.before(v);
+  return{v,load(){if(!calm&&!v.src)v.src='vid/'+name+'.mp4'},show(o){v.style.visibility=o>0?'visible':'hidden';v.style.opacity=o}};
 }
-const climb=film(tall?'portada-m':'portada-d'),flight=film(tall?'ladera-m':'ladera-d');
+const flight=film(tall?'ladera-m':'ladera-d'),climb=film(tall?'portada-m':'portada-d');   // la portada va encima
 // video junto a las frases de los atletas: el mismo en computadora y celular
 {const v=$('climb'),n='terreno';v.className='band';v.poster='vid/'+n+'.jpg';v.src='vid/'+n+'.mp4'}
 const run=(v,on)=>{if(calm||!v.src&&!v.currentSrc)return;if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()};
@@ -347,14 +348,6 @@ function contours(t,camx,camy,hill){                    // devuelve [curvas fina
 }
 function ink(c,rgb,a){g.lineJoin='round';g.strokeStyle='rgba('+rgb+','+.3*a+')';g.lineWidth=.8;g.stroke(c[0]);g.strokeStyle='rgba('+rgb+','+.3*a+')';g.lineWidth=.8;g.stroke(c[1])}
 
-// foto a pantalla completa: o = opacidad, z = acercamiento, fx = qué parte queda a la vista
-function shot(im,o,z,fx,sky){
-  const iw=im.videoWidth||im.naturalWidth,ih=im.videoHeight||im.naturalHeight;if(!iw||o<.01)return;
-  const q=Math.max(W/iw,H/ih)*z,w=iw*q,h=ih*q;
-  g.globalAlpha=o;if(sky){g.fillStyle=sky;g.fillRect(0,0,W,H)}
-  g.drawImage(im,(W-w)*fx,(H-h)/2,w,h);g.globalAlpha=1;
-}
-
 // sendero de las cinco etapas
 const WP=[[0,0],[330,330],[-40,640],[290,1000],[-40,1330]],TR=[];
 for(let i=0;i<4;i++){const p=j=>WP[cl(j,0,4)],[a,b,c,d]=[p(i-1),p(i),p(i+1),p(i+2)];
@@ -380,14 +373,15 @@ function draw(t){
   // --- mapa
   const away=y<M.top?y:Math.max(M.top,y-mr),cx=pos[0]*kx,cy=away*.28+pos[1]*ky+600;
   const end=q>0,hill=end?{x:small?W*.6:W*.78,y:small?H*.29:H*.48,r:90*mix(.6,small?1.2:2.2,q),a:1.1*q}:{x:hx,y:hy,r:hr*mix(1+3*k,.4,c),a:1.15*(1-c)};
-  g.setTransform(D,0,0,D,0,0);g.imageSmoothingQuality='high';g.fillStyle='#24221F';g.fillRect(0,0,W,H);
+  g.setTransform(D,0,0,D,0,0);g.imageSmoothingQuality='high';g.clearRect(0,0,W,H);
   const cover=fo===1;
   const inM=p>.5&&y<M.top+M.h;                                            // el vuelo acompaña las cinco etapas
   climb.load();if(y>10)flight.load();run(climb.v,p<1);run(flight.v,inM);if(y>C.top-VH*2.5)peak.load();run(peak.v,C.top-y<H+120);
+  climb.show(p<.5?1:p<1?fo:0);flight.show(inM&&!cover?1:0);peak.show(C.top-y<H+120?1:0);
   if(!cover){
     const dim=a=>{g.fillStyle='rgba(28,27,25,'+a+')';g.fillRect(0,0,W,H)};
-    if(p<.5){shot(climb.im,1,1,.5);dim(.6)}
-    else if(inM){shot(flight.im,1,1,.5);dim(mix(.5,.12,ra))}
+    if(p<.5)dim(.6);
+    else if(inM)dim(mix(.5,.12,ra));
     const top=S.filosofia.top-y,bot=C.top-y,cream=top<H&&bot>-120,L=bot<-120?null:contours(t,cx,cy,hill);
     if(L&&top>-120)ink(L,'243,244,245',1);
   // --- sendero
@@ -406,7 +400,6 @@ function draw(t){
     else{g.beginPath();g.arc(ax,ay,small?7:10,0,7);g.fillStyle='#F4F2EC';g.fill()}
     g.restore();g.globalAlpha=1;
   }
-    if(bot<H+120)shot(peak.im,1,1,.5);
     if(p<1||ra>0||bot<H+120){                                                // velo para que el texto se lea
       const last=bot<H+120,v=small?g.createLinearGradient(0,H,0,H*(last?.2:mix(.4,.22,ra))):g.createLinearGradient(0,0,W*(last?.85:.6),0),al=last?1:1-cl((y-M.top-mr)/(VH*.5));
       v.addColorStop(0,'rgba(36,34,31,'+(last?.9:mix(.9,.8,ra))*al+')');if(last)v.addColorStop(.5,'rgba(36,34,31,.74)');else if(ra>0)v.addColorStop(.55,'rgba(36,34,31,'+(small?.56:.64)*al+')');v.addColorStop(1,'rgba(36,34,31,0)');
@@ -419,7 +412,9 @@ function draw(t){
       g.save();g.clip(Z);g.fillStyle='#EFEDE6';g.fillRect(0,0,W,H);ink(L,'31,30,28',.42);g.restore();
     }
   }
-  if(p<1&&fo>0){shot(climb.im,fo,1,.5);g.fillStyle='rgba(20,24,32,'+.46*fo*cl((p-.3)/.1)+')';g.fillRect(0,0,W,H)}
+  if(p<1&&fo>0){                                                         // la portada tapa lo dibujado
+    g.globalCompositeOperation='destination-out';g.fillStyle='rgba(0,0,0,'+fo+')';g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+    g.fillStyle='rgba(20,24,32,'+.46*fo*cl((p-.3)/.1)+')';g.fillRect(0,0,W,H)}
   // --- textos
   const show=(e,o,dy=0)=>{e.style.opacity=o;e.style.visibility=o<.02?'hidden':'visible';if(dy!==null)e.style.transform='translateY('+dy+'px)'};
   show($('open'),cl(1-p*8),-p*260);
