@@ -5,10 +5,10 @@
 <title>The Uphill Space · Fuerza para deportes de montaña</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Planificación de gimnasio y seguimiento online para deportes de montaña: esquí de travesía, freeride, freeski, esquí alpino, MTB, downhill, trail running, escalada y triatlón.">
-<link rel="canonical" href="https://www.theuphillspace.com/">
+<link rel="canonical" href="https://theuphillspace.com/">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
 <meta property="og:title" content="The Uphill Space"><meta property="og:description" content="Planificación de gimnasio y seguimiento online para deportes de montaña: esquí de travesía, freeride, freeski, esquí alpino, MTB, downhill, trail running, escalada y triatlón.">
-<meta property="og:url" content="https://www.theuphillspace.com/"><meta property="og:image" content="https://www.theuphillspace.com/img/compartir.jpg">
+<meta property="og:url" content="https://theuphillspace.com/"><meta property="og:image" content="https://theuphillspace.com/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#24221F">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -183,11 +183,18 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 .said li,.said li:nth-child(n){width:100%;max-width:310px;margin:0;justify-self:center}
 .said li:nth-child(1){grid-area:1/1/2/5}.said li:nth-child(2){grid-area:2/5/3/9;margin-top:-40px}.said li:nth-child(3){grid-area:1/9/2/13;margin-top:24px}.said li:nth-child(4){grid-area:3/8/4/13;margin-top:-30px}}
 .said li:nth-child(3) span{max-width:6.4em}
-/* al tocar: una gota que abre curvas de nivel */
-.drops{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
-.drops svg{position:absolute;width:260px;height:260px;margin:-130px;overflow:visible;fill:none;stroke-width:1.2}
-.drops path{vector-effect:non-scaling-stroke;opacity:0;animation:drop 1.7s cubic-bezier(.16,.6,.35,1) calc(var(--k)*.17s) both}
-@keyframes drop{0%{transform:scale(.03);opacity:0}12%{opacity:var(--o)}100%{transform:scale(1);opacity:0}}
+/* cómo trabajo: paso a paso, a lo grande */
+.method{text-shadow:0 1px 18px rgba(20,19,17,.55)}
+.method h2{font:500 clamp(24px,2.3vw,36px)/1.1 var(--head);letter-spacing:-.02em;text-transform:none;color:inherit;top:92px}
+.steps article{width:min(100%,42vw);bottom:clamp(24px,6vh,64px)}
+.method{overflow-x:clip}
+.steps .num{width:fit-content;font:500 min(30vh,19vw)/.78 var(--head);letter-spacing:-.05em;color:var(--ice);margin:0 0 .12em -.04em;transform-origin:0 100%;will-change:transform}
+.steps .mono{font-size:15px!important}
+.steps h3{font-size:min(6.6vw,11.5vh,112px);line-height:.98;margin:12px 0 18px}
+.steps p:last-child{font-size:clamp(17px,min(1.5vw,2.5vh),22px);line-height:1.5;max-width:min(31em,39vw);text-wrap:pretty}
+@media(max-width:999px){.steps article{width:min(100%,40rem)}.steps h3{font-size:min(12vw,8vh,84px)}.steps .num{font-size:min(17vh,34vw)}.steps p:last-child{font-size:clamp(17px,2.4vw,21px);line-height:1.45;max-width:31em}}
+@media(max-width:720px){.steps .mono{font-size:13.5px!important}.steps h3{margin:8px 0 12px}.method h2{top:80px}}
+@media(max-height:640px){.steps h3{margin:6px 0 8px}.steps p:last-child{font-size:16px;line-height:1.4}.steps .mono{font-size:12.5px!important}}
 /* planes en recuadros: Personalizado lleno y más grande */
 .plans{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}
 .plans article{padding:clamp(22px,2.4vw,34px);border:1px solid #A9A396;background:var(--bg)}
@@ -198,6 +205,13 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 .plans .main .btn{align-self:flex-start;min-height:52px;padding:0 24px;background:#fff!important;color:var(--ink)!important;text-decoration:none}
 .plans .main .btn:hover{background:#E4ECF3!important}
 @media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}.climb .said{padding-bottom:210px}.said ul{margin-top:54px}.said li{width:270px;padding:0 20px;font-size:22px}.said svg{left:-9%;width:118%}.said li:nth-child(3){margin-left:2%}#filosofia{overflow-x:clip}}
+/* prueba de la app */
+.try{margin-top:clamp(32px,4vw,52px)}.try .btn{min-height:52px;padding:0 24px;background:var(--blue)!important;color:#fff!important;text-decoration:none}.try+.note{margin-top:16px;max-width:36em}
+.demo{position:fixed;inset:0;width:min(402px,100vw);height:min(866px,96dvh);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
+.demo[open]{display:flex;flex-direction:column;gap:10px}.demo::backdrop{background:rgba(28,27,25,.82)}
+.demo button{align-self:flex-end;min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font:500 16px var(--body);cursor:pointer}
+.demo iframe{flex:1;min-height:0;width:100%;box-sizing:border-box;border:6px solid var(--rock);border-radius:34px;background:#FBFBFA}
+@media(max-width:720px){.demo{width:100vw;height:100dvh}.demo[open]{gap:0;background:var(--rock)}.demo iframe{border:0;border-radius:0}}
 </style>
 </head>
 <body>
@@ -220,7 +234,7 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 
 <section class="method" id="metodo"><div class="stage">
   <h2 id="mt">Cómo trabajo</h2>
-  <div class="steps" id="steps"><article><p class="mono">Antes de empezar</p><h3>Ficha de alta</h3><p>Me contás qué hacés, qué estás preparando, cómo venís entrenando y si arrastrás alguna lesión. Te lleva unos 10 minutos.</p></article><article><p class="mono">Antes de decidir</p><h3>Entrevista</h3><p>Nos vemos en persona u online. Evaluamos cómo estás, hablamos de tu objetivo y vemos si lo que ofrezco es una buena opción para vos. Si no lo es, te lo digo.</p></article><article><p class="mono">Inicio del bloque</p><h3>Tu primer bloque</h3><p>Lo diseño de cero con la ficha y lo que vimos en la entrevista. Te queda en The Uphill Space App, con cada sesión y cada ejercicio.</p></article><article><p class="mono">Todas las semanas</p><h3>Seguimiento y ajuste</h3><p>Registrás las cargas, me contás cómo te sentiste y me mandás videos. Ajusto cada semana, o cuando haga falta, y te digo por qué. Buscamos que sea lo más real posible, como si yo estuviera en el gimnasio con vos.</p></article><article><p class="mono">Final del bloque</p><h3>Informe de cierre</h3><p>Te mando un informe con lo que completaste, tus marcas y cómo leo yo el bloque. De ahí armamos el próximo, según cómo respondiste y tu calendario.</p></article></div>
+  <div class="steps" id="steps"><article><p class="num">1</p><p class="mono">Antes de empezar</p><h3>Ficha de alta</h3><p>Me contás qué hacés, qué estás preparando, cómo venís entrenando y si arrastrás alguna lesión. Te lleva unos 10 minutos.</p></article><article><p class="num">2</p><p class="mono">Antes de decidir</p><h3>Entrevista</h3><p>Nos vemos en persona u online. Evaluamos cómo estás, hablamos de tu objetivo y vemos si lo que ofrezco es una buena opción para vos. Si no lo es, te lo digo.</p></article><article><p class="num">3</p><p class="mono">Inicio del bloque</p><h3>Tu primer bloque</h3><p>Lo diseño de cero con la ficha y lo que vimos en la entrevista. Te queda en The Uphill Space App, con cada sesión y cada ejercicio.</p></article><article><p class="num">4</p><p class="mono">Todas las semanas</p><h3>Seguimiento y ajuste</h3><p>Registrás las cargas, me contás cómo te sentiste y me mandás videos. Ajusto cada semana, o cuando haga falta, y te digo por qué. Buscamos que sea lo más real posible, como si yo estuviera en el gimnasio con vos.</p></article><article><p class="num">5</p><p class="mono">Final del bloque</p><h3>Informe de cierre</h3><p>Te mando un informe con lo que completaste, tus marcas y cómo leo yo el bloque. De ahí armamos el próximo, según cómo respondiste y tu calendario.</p></article></div>
 </div></section>
 
 <section class="light" id="filosofia"><div class="wrap">
@@ -232,9 +246,12 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 
 <section class="light" id="app"><div class="wrap">
   <h2>Todo queda en la app</h2>
-  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><img src="img/app-hoy.webp" alt="Pantalla de la app con la semana y la sesión del día: sentadilla frontal, peso muerto rumano, plancha lateral, overhead squat y elevación de talones" loading="lazy" width="780" height="1600"><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion.webp" alt="Pantalla de una sesión con la nota del coach, el video del ejercicio y las series de overhead squat cargadas" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>Mi nota arriba, el video de cada ejercicio y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion.webp" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
-  <p class="note">Pantallas de The Uphill Space App con datos de ejemplo.</p>
+  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><img src="img/app-hoy-2.webp" alt="Pantalla de la app con la semana y la sesión del día: nueve ejercicios, entre ellos saltos a una pierna, clean &amp; jerk, zancadas con barra y dominadas con lastre" loading="lazy" width="780" height="1600"><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion-2.webp" alt="Pantalla de una sesión con el video del ejercicio, la nota del coach y las series de clean &amp; jerk a medio cargar" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>El video de cada ejercicio, mi nota y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion-2.webp" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
+  <p class="try"><a class="btn" id="try" href="app/">Probá la app</a></p>
+  <p class="note">Una semana de ejemplo: abrí una sesión, cargá tus series y mirá cómo queda. No hace falta crear una cuenta y no se guarda nada.</p>
 </div></section>
+
+<dialog class="demo" id="demo" aria-label="Prueba de The Uphill Space App"><button type="button" id="demo-x">Cerrar</button><iframe title="The Uphill Space App, con datos de ejemplo"></iframe></dialog>
 
 <section class="light" id="planes"><div class="wrap">
   <h2>Dos formas de trabajar</h2>
@@ -347,21 +364,21 @@ TR.push(WP[4]);WP.forEach((w,i)=>TR[i*40]=w);
 const spot=u=>{const f=cl(u,0,4)*40,i=Math.min(159,Math.floor(f)),r=f-i;return[mix(TR[i][0],TR[i+1][0],r),mix(TR[i][1],TR[i+1][1],r)]};
 
 function draw(t){
-  const small=W<1000;
+  const small=W<1000,flat=small&&H<W*.7;                                // flat: celular acostado
   // --- inicio: curvas solas, la cumbre se acerca, el mapa se vuelve foto y después sendero
   const p=cl(y/(S.inicio.h-VH)),k=ease(cl(p/.4)),c=ease(cl((p-.68)/.32));
-  const ax=small?W*.62:W*.6,ay=small?H*.3:H*.47;                       // ancla del sendero
+  const ax=flat?W*.82:small?W*.6:W*.74,ay=small&&!flat?H*.25:H*.47;                       // ancla del sendero
   const x0=small?W*.62:W*.76,y0=small?H*.3:H*.42,hr=(small?Math.min(W*.6,H*.36):Math.min(W*.34,H*.6))*.45;
   const hx=mix(mix(x0,W/2,k),ax,c),hy=mix(mix(y0,H/2,k),ay,c),fo=cl((p-.16)/.17)*cl((.96-p)/.17);
   // --- método: u recorre las etapas 0..4
   const M=S.metodo,mr=M.h-VH,mp=cl((y-M.top)/mr),raw=cl((mp-.03)/.9)*4.999,st=Math.floor(raw),fr=raw-st;
   const u=Math.min(4,st+ease(cl((fr-.55)/.45))),near=Math.round(u);
   const ra=cl((y-M.top+VH*.42)/(VH*.3))*(1-cl((y-M.top-mr)/(VH*.5)));
-  const pos=spot(u),k1=small?.62:1;
+  const pos=spot(u),kx=flat?W*.12/330:small?Math.min(1.1,W*.3/330):W*.22/370,ky=small&&!flat?H*.2/330:H*.4/330;   // ancho y alto de cada tramo
   // --- cierre
   const C=S.contacto,q=ease(cl((y-C.top+VH*.15)/(C.h-VH+VH*.05)));
   // --- mapa
-  const away=y<M.top?y:Math.max(M.top,y-mr),cx=pos[0]*k1,cy=away*.28+pos[1]*k1+600;
+  const away=y<M.top?y:Math.max(M.top,y-mr),cx=pos[0]*kx,cy=away*.28+pos[1]*ky+600;
   const end=q>0,hill=end?{x:small?W*.6:W*.78,y:small?H*.29:H*.48,r:90*mix(.6,small?1.2:2.2,q),a:1.1*q}:{x:hx,y:hy,r:hr*mix(1+3*k,.4,c),a:1.15*(1-c)};
   g.setTransform(D,0,0,D,0,0);g.imageSmoothingQuality='high';g.fillStyle='#24221F';g.fillRect(0,0,W,H);
   const cover=fo===1;
@@ -370,25 +387,31 @@ function draw(t){
   if(!cover){
     const dim=a=>{g.fillStyle='rgba(28,27,25,'+a+')';g.fillRect(0,0,W,H)};
     if(p<.5){shot(climb.im,1,1,.5);dim(.6)}
-    else if(inM){shot(flight.im,1,1,.5);dim(.52)}
+    else if(inM){shot(flight.im,1,1,.5);dim(mix(.5,.12,ra))}
     const top=S.filosofia.top-y,bot=C.top-y,cream=top<H&&bot>-120,L=bot<-120?null:contours(t,cx,cy,hill);
     if(L&&top>-120)ink(L,'243,244,245',1);
   // --- sendero
   if(ra>0){
-    const X=v=>ax+(v[0]-pos[0])*k1,Y=v=>ay+(v[1]-pos[1])*k1,n=u*40;
+    const X=v=>ax+(v[0]-pos[0])*kx,Y=v=>ay+(v[1]-pos[1])*ky,n=u*40,R=small?17:25,B=small?27:42;
     const go=(a,b)=>{g.beginPath();for(let i=a;i<=b;i++)i===a?g.moveTo(X(TR[i]),Y(TR[i])):g.lineTo(X(TR[i]),Y(TR[i]))};
-    g.save();g.beginPath();g.rect(0,64,W,(small?arts[near].offsetTop+$('steps').offsetTop-14:H)-64);g.clip();g.globalAlpha=ra;g.lineCap='round';g.lineJoin='round';
-    g.setLineDash([1,8]);g.lineWidth=1.5;g.strokeStyle='#F3F4F5';go(Math.floor(n),160);g.stroke();
-    g.setLineDash([]);g.lineWidth=2;g.strokeStyle='#A9C3DA';go(0,Math.floor(n));g.lineTo(ax,ay);g.stroke();
-    WP.forEach((w,i)=>{g.beginPath();g.arc(X(w),Y(w),4,0,7);g.fillStyle=i<=u+.02?'#F3F4F5':'#24221F';g.fill();g.lineWidth=1.2;g.strokeStyle='#F3F4F5';g.stroke()});
-    g.beginPath();g.arc(ax,ay,7,0,7);g.fillStyle='#F3F4F5';g.fill();
+    const line=(w,c)=>{g.lineWidth=w;g.strokeStyle=c;g.stroke()},top=small&&!flat?118:64;
+    const num=(i,x,yy,r,bg,fg)=>{g.beginPath();g.arc(x,yy,r,0,7);g.fillStyle=bg;g.fill();line(2,'#F4F2EC');g.fillStyle=fg;g.font='500 '+r*1.15+'px Jost,Futura,sans-serif';g.fillText(i+1,x,yy+r*.06)};
+    g.save();g.beginPath();g.rect(0,top,W,(small&&!flat?arts[near].offsetTop+$('steps').offsetTop-8:H)-top);g.clip();g.globalAlpha=ra;g.lineCap='round';g.lineJoin='round';g.textAlign='center';g.textBaseline='middle';
+    g.setLineDash([1,small?11:15]);go(Math.floor(n),160);line(small?6:8,'rgba(28,27,25,.45)');line(small?3.5:5,'#F4F2EC');
+    g.setLineDash([]);go(0,Math.floor(n));g.lineTo(ax,ay);line(small?8:12,'rgba(28,27,25,.4)');line(small?4.5:7,'#A9C3DA');
+    const at=cl(1-Math.abs(u-near)*5);                                       // 1 cuando está parado en una etapa
+    WP.forEach((w,i)=>{if(i!==near||at<1)num(i,X(w),Y(w),R,i<u?'#A9C3DA':'#24221F',i<u?'#24221F':'#F4F2EC')});
+    if(at>0){const w=calm?.4:t*.45%1;g.beginPath();g.arc(ax,ay,B*(1+w*.9),0,7);g.globalAlpha=ra*at*(1-w)*.8;line(2,'#F4F2EC');g.globalAlpha=ra}
+    if(at>0)num(near,X(WP[near]),Y(WP[near]),mix(R,B,ease(at)),'#F4F2EC','#1F4F86');
+    else{g.beginPath();g.arc(ax,ay,small?7:10,0,7);g.fillStyle='#F4F2EC';g.fill()}
     g.restore();g.globalAlpha=1;
   }
     if(bot<H+120)shot(peak.im,1,1,.5);
     if(p<1||ra>0||bot<H+120){                                                // velo para que el texto se lea
-      const last=bot<H+120,v=small?g.createLinearGradient(0,H,0,H*(last?.2:.4)):g.createLinearGradient(0,0,W*(last?.85:.6),0),al=last||y<M.top+mr?1:0;
-      v.addColorStop(0,'rgba(36,34,31,'+.9*al+')');if(last)v.addColorStop(.5,'rgba(36,34,31,.74)');v.addColorStop(1,'rgba(36,34,31,0)');
+      const last=bot<H+120,v=small?g.createLinearGradient(0,H,0,H*(last?.2:mix(.4,.22,ra))):g.createLinearGradient(0,0,W*(last?.85:.6),0),al=last?1:1-cl((y-M.top-mr)/(VH*.5));
+      v.addColorStop(0,'rgba(36,34,31,'+(last?.9:mix(.9,.8,ra))*al+')');if(last)v.addColorStop(.5,'rgba(36,34,31,.74)');else if(ra>0)v.addColorStop(.55,'rgba(36,34,31,'+(small?.56:.64)*al+')');v.addColorStop(1,'rgba(36,34,31,0)');
       g.fillStyle=v;g.fillRect(0,0,W,H);
+      if(ra>0){const n=g.createLinearGradient(0,0,0,150);n.addColorStop(0,'rgba(28,27,25,'+.62*ra+')');n.addColorStop(1,'rgba(28,27,25,0)');g.fillStyle=n;g.fillRect(0,0,W,150)}   // el menú se tiene que leer
     }
     if(cream){                                                         // suelo claro con borde de relieve
       const edge=(b,sd)=>{const a=[];for(let x=0;x<=W+20;x+=20)a.push([x,b+(noise((x+cx)/210,sd)-.5)*170+(noise((x+cx)/60,sd+5)-.5)*34]);return a};
@@ -401,7 +424,8 @@ function draw(t){
   const show=(e,o,dy=0)=>{e.style.opacity=o;e.style.visibility=o<.02?'hidden':'visible';if(dy!==null)e.style.transform='translateY('+dy+'px)'};
   show($('open'),cl(1-p*8),-p*260);
   show($('mt'),ra,null);
-  arts.forEach((e,i)=>{const o=i<st?0:i>st?0:(i===4?1:cl((.62-fr)/.14))*(i===0?ra:cl(fr/.14));show(e,o,i===st?(i===4?0:-cl((fr-.48)/.14)*30)+(i===0?0:(1-cl(fr/.14))*30):0)});
+  arts.forEach((e,i)=>{const o=i<st?0:i>st?0:(i===4?1:cl((.62-fr)/.14))*(i===0?ra:cl(fr/.14));show(e,o,i===st?(i===4?0:-cl((fr-.48)/.14)*90)+(i===0?0:(1-cl(fr/.14))*90):0);
+    if(i===st){const a=i===0?1:ease(cl(fr/.2)),b=i===4?0:ease(cl((fr-.46)/.16));e.firstElementChild.style.transform=calm?'':'translateX('+(b-(1-a))*34+'%) scale('+(.7+.3*a)+')'}});
   const f=$('fin');f.style.opacity=cl((q-.25)/.35);f.style.visibility=q<.25?'hidden':'visible';
   // --- navegación
   rail.classList.toggle('lt',y+90>S.filosofia.top&&y+30<S.contacto.top);
@@ -412,7 +436,7 @@ function draw(t){
 }
 
 addEventListener('scroll',()=>dirty=true,{passive:true});
-addEventListener('pointermove',e=>{if(!pow){px=e.clientX;py=e.clientY}mx=e.clientX;my=e.clientY;pow=Math.max(pow,.02);hot=1},{passive:true});
+addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;if(!pow){px=e.clientX;py=e.clientY}mx=e.clientX;my=e.clientY;pow=Math.max(pow,.02);hot=1},{passive:true});
 document.documentElement.addEventListener('pointerleave',()=>hot=0);
 let hot=0;
 function loop(n){
@@ -431,22 +455,6 @@ function loop(n){
     const m=i=>{const a=P[i%48],b=P[(i+1)%48];return((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1)};
     d+='<path pathLength="1" style="--k:'+k+'" d="M'+m(47)+P.map((p,i)=>'Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m(i)).join('')+'Z"/>'}
   li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">'+d+'</svg>');see.observe(li)})}
-// gotas: al apoyar el dedo, siguiéndolo mientras desliza, y en computadora con el clic y la rueda
-if(!calm){const box=document.createElement('div');box.className='drops';box.setAttribute('aria-hidden','true');document.body.append(box);
-let lx=0,ly=0,lt=0,cx=innerWidth/2,cy=innerHeight/2,ls=scrollY;
-const drop=(x,y,rings,size,force)=>{lx=x;ly=y;lt=performance.now();
-  const el=document.elementFromPoint(x,y);if(!el)return;
-  const [r,g,b]=getComputedStyle(el).color.match(/[\d.]+/g),light=r*.3+g*.59+b*.11>130,seed=Math.random()*90;let d='';
-  for(let k=0;k<rings;k++){const R=128-k*24,P=[];for(let i=0;i<40;i++){const a=i/40*6.2832,c=Math.cos(a),u=Math.sin(a),w=R*(.74+.5*noise(seed+c*1.2+k*.1,seed+u*1.2));P.push([c*w,u*w*.86])}
-    const m=i=>{const a=P[i%40],b=P[(i+1)%40];return((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1)};
-    d+='<path style="--k:'+k+';--o:'+((.6-k*.1)*force).toFixed(2)+'" d="M'+m(39)+P.map((p,i)=>'Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m(i)).join('')+'Z"/>'}
-  box.insertAdjacentHTML('beforeend','<svg viewBox="-130 -130 260 260" style="left:'+x+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;margin:-'+size/2+'px;stroke:var('+(light?'--ice':'--blue')+')">'+d+'</svg>');
-  const w=box.lastChild;setTimeout(()=>w.remove(),2400);if(box.children.length>7)box.firstChild.remove()},o={passive:true};
-addEventListener('touchstart',e=>{if(e.touches.length===1)drop(e.touches[0].clientX,e.touches[0].clientY,4,260,1)},o);
-addEventListener('touchmove',e=>{const t=e.touches[0];if(e.touches.length===1&&Math.hypot(t.clientX-lx,t.clientY-ly)>80&&performance.now()-lt>140)drop(t.clientX,t.clientY,3,200,.8)},o);
-addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){cx=e.clientX;cy=e.clientY}},o);
-addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)drop(e.clientX,e.clientY,4,260,1)},o);
-addEventListener('wheel',()=>{const n=performance.now();if(Math.abs(scrollY-ls)>220&&n-lt>320){ls=scrollY;drop(cx,cy,3,220,.8)}},o)}
 const rail=$('rail'),set=o=>{rail.classList.toggle('on',o);$('menu').setAttribute('aria-expanded',o)};
 $('menu').addEventListener('click',()=>set(!rail.classList.contains('on')));
 $('nav').addEventListener('click',()=>set(false));
@@ -454,6 +462,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 document.addEventListener('pointerdown',e=>{if(!rail.contains(e.target))set(false)});
 measure();requestAnimationFrame(loop);
 }
+
+/* prueba de la app: se carga recién al abrirla */
+(()=>{const d=document.getElementById('demo'),f=d.querySelector('iframe'),b=document.getElementById('try');
+if(!d.showModal)return;
+b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=b.href;d.showModal();document.documentElement.style.overflow='hidden'});
+d.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+document.getElementById('demo-x').addEventListener('click',()=>d.close());
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='cerrar-prueba')d.close()})})();
 </script>
 </body>
 </html>
