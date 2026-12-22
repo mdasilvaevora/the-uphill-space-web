@@ -1,0 +1,459 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>The Uphill Space · Fuerza para deportes de montaña</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Planificación de gimnasio y seguimiento online para deportes de montaña: esquí de travesía, freeride, freeski, esquí alpino, MTB, downhill, trail running, escalada y triatlón.">
+<link rel="canonical" href="https://www.theuphillspace.com/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
+<meta property="og:title" content="The Uphill Space"><meta property="og:description" content="Planificación de gimnasio y seguimiento online para deportes de montaña: esquí de travesía, freeride, freeski, esquí alpino, MTB, downhill, trail running, escalada y triatlón.">
+<meta property="og:url" content="https://www.theuphillspace.com/"><meta property="og:image" content="https://www.theuphillspace.com/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#24221F">
+<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@118,900&family=Jost:wght@500&family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap">
+<style>
+:root{color-scheme:light;--rock:#24221F;--bone:#F3F4F5;--bg:#DEDEDC;--ink:#1F1E1C;--soft:#57534D;--line:#A3A19C;--ice:#A9C3DA;--blue:#1F4F86;--g:max(5vw,20px);--mono:"DM Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--rock)}
+body{margin:0;color:var(--ink);font:500 17px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,dl,dd{margin:0}
+h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+h2{font-size:clamp(34px,5.4vw,76px)}
+a{color:inherit}
+.mono,.alt,nav a,dt,summary::after{font-family:var(--mono)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 24px;background:var(--bone);color:var(--ink);font-weight:700;text-decoration:none}
+:focus-visible{outline:3px solid #5E93C4;outline-offset:3px}
+#map{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;z-index:-1}
+
+/* navegación: barra fija con secciones y desnivel acumulado */
+.bar{position:fixed;z-index:5;inset:0 0 auto;height:60px;display:flex;align-items:center;gap:28px;padding-inline:var(--g);background:var(--rock);color:var(--bone)}
+.brand{margin-right:auto;font:900 18px/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.bar nav{display:flex;gap:4px}
+.bar nav a{display:flex;align-items:center;min-height:44px;padding:0 9px;font-size:15px;text-decoration:none;white-space:nowrap;color:#C9C6BF}
+.bar nav a:hover{color:#fff}.bar nav a[aria-current]{color:var(--ice);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
+.alt{min-width:5.2em;text-align:right;font-size:16px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bar i{position:absolute;left:0;bottom:0;width:100%;height:3px;background:var(--ice);transform-origin:left;transform:scaleX(0)}
+.menu{display:none}
+
+section{position:relative;padding-inline:var(--g)}
+.hero{height:240vh;color:var(--bone)}
+.stage{position:sticky;top:0;height:100vh;height:100svh}
+.open{position:absolute;left:0;right:0;bottom:clamp(28px,6vh,64px)}
+.open h1{font-size:clamp(37px,6.1vw,96px);max-width:10em}
+.open p{max-width:34em;margin:18px 0 24px;font-size:18px}
+.over{position:absolute;left:0;top:clamp(90px,15vh,160px);max-width:12em;font-size:clamp(30px,4.8vw,68px);opacity:0}
+
+.method{height:625vh;margin-top:-100vh;color:var(--bone)}
+.method h2{position:absolute;top:clamp(84px,13vh,130px);left:0;font-size:clamp(28px,3.4vw,46px)}
+.steps article{position:absolute;left:0;bottom:clamp(36px,11vh,120px);width:min(100%,33rem);opacity:0;visibility:hidden}
+.steps h3{font-size:clamp(32px,4.6vw,64px);margin:10px 0 16px}
+@media(max-height:760px) and (min-width:721px){.steps article{bottom:28px}.steps h3{font-size:clamp(32px,3.6vw,48px)}}
+.steps .mono{color:var(--ice);font-size:16px}
+.ex{margin-top:20px;padding:16px 18px;background:var(--bone);color:var(--ink);font:500 15px/1.5 var(--mono)}
+.ex p+p{border-top:1px solid var(--line);margin-top:9px;padding-top:9px}
+.ex b{color:var(--blue)}.ex small{display:block;margin-bottom:9px;color:var(--soft);font-size:13px}
+
+.light{padding-block:clamp(110px,15vw,200px) 0}
+.wrap{max-width:1160px;margin-inline:auto}
+.plans{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:clamp(32px,5vw,60px)}
+.plans article{display:flex;flex-direction:column;background:var(--bone);padding:clamp(20px,2.6vw,34px)}
+.plans .main{background:var(--blue);color:#fff}
+.plans h3{font-size:clamp(23px,2.5vw,34px)}
+.price{font:900 clamp(38px,4.4vw,60px)/1 Archivo,sans-serif;margin:18px 0 14px}
+.price small{display:block;margin-top:10px;font:500 16px var(--mono)}
+.plans dl{margin:20px 0 26px;flex:1}
+.plans dl div{border-top:1px solid currentColor;padding:10px 0}
+dt{font-size:14px;opacity:.8}
+.main .btn{background:#fff}.plans article:not(.main) .btn{background:var(--ink);color:#fff}
+.pay{max-width:44em;margin-top:22px;font-size:16px}
+.me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start}
+.me>div{display:flex;flex-direction:column;align-self:stretch}dl.cv{margin-top:32px;flex:1;display:flex;flex-direction:column}dl.cv div{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}.me img{display:block;width:100%;height:auto}.me h2{margin-top:-.13em}
+@media(max-width:1179px){.me{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}dl.cv{margin-top:20px}dl.cv div{padding:7px 0!important}.me p{font-size:16px}dl.cv dd{font-size:15px}dl.cv dt{font-size:13px}.me h2{font-size:34px}}
+@media(max-width:920px){.me{grid-template-columns:minmax(0,1fr)!important}.me img{max-width:600px}}
+.duo{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,52px);margin-top:clamp(40px,5vw,72px)}.climb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}.climb video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.climb .wide{aspect-ratio:16/9}.climb .res{font-size:clamp(22px,2.7vw,38px);line-height:1.3}
+.bw{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,.8fr);align-items:start;gap:16px}.bw img,.bw video{display:block;width:100%;height:auto;object-fit:cover}.bw img{aspect-ratio:1500/893}.bw video{aspect-ratio:4/5}.duo .res{margin:0}
+.src{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none;left:0;bottom:0}
+.gym video{display:block;width:100%;height:min(92vh,56.25vw);object-fit:cover}
+.phones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,4vw,56px);margin-top:clamp(36px,5vw,64px)}
+.phones figure{margin:0}.phones img{display:block;width:100%;height:auto;border:8px solid var(--rock);border-radius:34px;background:var(--rock)}
+.phones h3{font-size:clamp(21px,2vw,28px);margin:22px 0 8px}.note{margin-top:26px;font-size:15px}
+figure.gym{margin:clamp(80px,10vw,140px) 0 0}.gym figcaption{padding:14px var(--g) 0;font-size:15px}
+.gym img{display:block;width:100%;height:min(86vh,62vw);object-fit:cover;object-position:50% 72%}
+dl.cv div{border-top:1px solid var(--ink);padding:13px 0}dl.cv div:last-child{border-bottom:1px solid var(--ink)}
+.tri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,56px);margin-top:clamp(36px,5vw,64px)}
+.tri h3{font-size:clamp(23px,2.5vw,34px);border-top:3px solid var(--ink);padding-top:16px;margin-bottom:12px}
+.res{max-width:30em;margin-top:clamp(40px,5vw,72px);font-size:clamp(20px,2.1vw,27px);line-height:1.4;font-weight:700}
+.me h2{font-size:clamp(30px,3.9vw,56px)}
+.me p{margin-top:18px;max-width:32em}
+details{border-top:1px solid var(--ink)}
+details:last-child{border-bottom:1px solid var(--ink)}
+summary{display:flex;justify-content:space-between;gap:20px;align-items:center;min-height:64px;padding:14px 0;font-weight:700;font-size:18px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px}
+details[open] summary::after{content:"\2212"}
+details p{max-width:42em;padding-bottom:22px}
+.faq{margin-top:clamp(28px,4vw,48px)}
+#preguntas{padding-bottom:clamp(120px,16vw,220px)}
+.contact{height:230vh;color:var(--bone)}
+.contact .in{position:absolute;left:0;top:50%;transform:translateY(-50%);width:min(100%,46rem);opacity:0}
+.contact h2{font-size:clamp(34px,5vw,76px)}
+.contact p{margin:20px 0 28px;font-size:18px}
+.contact .acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px}.contact .acts .alt{display:inline-flex;align-items:center;min-height:48px;color:var(--bone);text-underline-offset:5px}
+@media(max-width:380px){#alt{display:none}}
+.contact .mono{position:absolute;left:0;bottom:26px;margin:0;font-size:14px}
+
+@media(max-width:1179px){
+  .bar{gap:12px}.brand{font-size:16px}.alt{font-size:15px;min-width:0}
+  .menu{display:block;min-height:44px;padding:0 14px;border:0;background:var(--bone);color:var(--ink);font:500 15px var(--mono);cursor:pointer}
+  .bar nav{display:none;position:absolute;top:60px;left:0;right:0;padding:8px calc(var(--g) - 10px) 16px;background:var(--rock)}
+  .bar.on nav{display:block}
+  .bar nav a{font-size:18px;min-height:52px}
+}
+@media(max-width:720px){
+  .plans,.me,.tri,.bw,.climb{grid-template-columns:minmax(0,1fr)}.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g)}.phones figure{flex:0 0 min(78%,320px);scroll-snap-align:start}.bw video{height:auto;aspect-ratio:1}.gym img{height:75vw}.gym video{height:56.25vw}
+  .steps article{bottom:32px}.ex{font-size:14px;padding:12px 14px;margin-top:14px}
+  .method h2{top:84px;font-size:22px}
+  .contact .in{top:auto;bottom:76px;transform:none}
+}
+@media(max-height:640px){.method h2{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* ---- prueba minimalista ---- */
+:root{--bone:#F4F2EC;--bg:#EFEDE6;--ink:#24221F;--soft:#5F5A52;--line:#C9C4B8;--ice:#A9C3DA;--head:Jost,Futura,"Century Gothic",sans-serif;--body:Geist,"Helvetica Neue",Arial,sans-serif;--mono:"Geist Mono",ui-monospace,monospace}
+body{font:400 17px/1.6 var(--body)}
+body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background:url(img/grano.png) 0 0/200px;opacity:.42}
+h1,h2,h3{font-family:var(--head);font-weight:500;font-stretch:100%;text-transform:none;letter-spacing:-.025em;line-height:1.03}
+h2,.me h2,.contact h2{font-size:clamp(36px,4.2vw,62px)}
+.open h1{font-size:clamp(44px,5.8vw,86px);max-width:9em}
+.open p{font-size:17px;max-width:31em;margin:16px 0 20px}
+.over{font-size:clamp(34px,4.2vw,62px);max-width:13em}
+.btn,.contact .acts .alt{min-height:46px;padding:0;background:none!important;color:inherit!important;font:500 17px var(--body);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:7px;justify-content:flex-start}
+.btn:hover,.contact .acts .alt:hover{text-decoration-thickness:2px}
+.contact .acts .alt{font-weight:400;min-width:0}
+.bar{background:none;height:64px}.bar.lt{background:var(--bg);color:var(--ink)}
+.bar>i,#alt{display:none}
+/* el logo queda igual que en v3: no tocar .brand */
+.mono,.bar nav a,dt,.steps .mono,.ex small,.price small,.gym figcaption,.contact .mono{font-family:var(--mono)!important;font-size:12.5px!important;font-weight:400;letter-spacing:.09em;text-transform:uppercase}
+.contact .mono,.gym figcaption{letter-spacing:.04em;text-transform:none;font-size:14px!important}
+.bar nav a{color:inherit;opacity:.9}.bar nav a:hover{color:inherit;opacity:1}.bar nav a[aria-current]{color:inherit;opacity:1;text-decoration-thickness:1px}
+.method h2{font:400 12.5px var(--mono);letter-spacing:.09em;text-transform:uppercase}
+.steps article{width:min(100%,27rem)}
+.steps h3{font-size:clamp(36px,4.2vw,62px);margin:10px 0 14px}
+.ex{background:none;color:inherit;padding:0;font:400 16px/1.5 var(--body);margin-top:18px}.ex small{color:inherit;opacity:.85}.ex p+p{border:0;margin-top:6px;padding:0}
+.light{padding-top:clamp(120px,17vw,240px)}
+.wrap{max-width:1060px}
+.tri h3{border:0;padding:0;margin-bottom:8px}.tri h3,.plans h3,.phones h3{font-size:clamp(24px,2vw,30px);letter-spacing:-.02em}
+.res,.climb .res{font-family:var(--body);font-weight:400;letter-spacing:-.015em;font-size:clamp(22px,2.2vw,32px);line-height:1.35}
+.plans{gap:clamp(40px,8vw,120px)}
+.plans article,.plans .main{background:none;color:inherit;padding:0}
+.price{font:500 clamp(40px,4.2vw,62px)/1 var(--head);letter-spacing:-.03em;margin:12px 0 14px}.price small{margin-top:12px}
+.plans dl div,dl.cv div,details,details:last-child,dl.cv div:last-child{border-color:var(--line)}
+dt{opacity:1;color:var(--soft)}summary{font-weight:500}
+.phones img{border-width:3px;border-radius:26px}.note,.gym figcaption{color:var(--soft)}
+@media(max-width:1179px){.menu{background:none;color:inherit;font:500 16px var(--body);padding:0;text-align:right}.bar.on{background:var(--rock);color:var(--bone)}.bar.on.lt{background:var(--bg);color:var(--ink)}.bar nav{top:64px;background:inherit}.me h2{font-size:38px}}
+@media(max-width:720px){.steps h3{font-size:36px}.plans{gap:64px}}
+.tri h3{margin-bottom:12px}
+/* color: celeste sobre la montaña, azul sobre el fondo claro; solo en los rótulos chicos */
+.steps .mono,.ex small,.method h2,.bar nav a[aria-current],.contact .mono a{color:var(--ice);opacity:1}
+dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-current]{color:var(--blue)}
+
+.contact p{max-width:30em}
+@media(min-width:921px){.me h2{font-size:clamp(28px,2.75vw,40px);white-space:nowrap;margin-top:-.1em}.me p{font-size:16px;margin-top:14px}dl.cv{margin-top:18px}dl.cv div{padding:7px 0}dl.cv dd{font-size:15.5px;line-height:1.45}}
+/* frases de los atletas */
+.said h3{color:var(--blue);line-height:1.5}
+.said ul{list-style:none;margin:clamp(28px,4vw,56px) 0 0;padding:0;display:grid;gap:clamp(30px,3.4vw,52px)}
+.said li{position:relative;display:grid;place-items:center;width:min(100%,300px);min-height:132px;padding:0 34px;text-align:center;font:500 clamp(22px,1.9vw,28px)/1.15 var(--head);letter-spacing:-.015em}
+.said li:nth-child(even){justify-self:end}.said li:nth-child(3){margin-left:7%}
+.said svg{position:absolute;left:-14%;top:-22%;width:128%;height:144%;overflow:visible;fill:none;stroke:var(--blue);stroke-width:1;pointer-events:none}
+.said path{vector-effect:non-scaling-stroke;opacity:calc(.62 - var(--k)*.11)}
+.said span{position:relative;max-width:8.6em;text-wrap:balance}
+@media(prefers-reduced-motion:no-preference){
+.said path{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.3,0,.2,1) calc(var(--k)*.14s)}
+.said span{opacity:0;transform:translateY(8px);transition:opacity .6s .15s,transform .6s .15s}
+.said .in path{stroke-dashoffset:0}.said .in span{opacity:1;transform:none}}
+/* video de fondo, a todo el ancho */
+.climb{position:relative;display:block;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;color:var(--bone)}
+.climb video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:20% 100%}
+.climb::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,27,25,.62),rgba(28,27,25,.5) 60%,rgba(28,27,25,.3))}
+.climb .said{position:relative;z-index:1;max-width:1240px;min-height:min(56.25vw,100vh);margin:0 auto;padding:clamp(48px,6vw,88px) var(--g)}
+.said h3{color:var(--ice)}.said svg{stroke:var(--ice)}.said path{opacity:calc(.95 - var(--k)*.15)}
+@media(min-width:721px){.said ul{grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(18px,3vw,44px) 0}
+.said li,.said li:nth-child(n){width:100%;max-width:310px;margin:0;justify-self:center}
+.said li:nth-child(1){grid-area:1/1/2/5}.said li:nth-child(2){grid-area:2/5/3/9;margin-top:-40px}.said li:nth-child(3){grid-area:1/9/2/13;margin-top:24px}.said li:nth-child(4){grid-area:3/8/4/13;margin-top:-30px}}
+.said li:nth-child(3) span{max-width:6.4em}
+/* al tocar: una gota que abre curvas de nivel */
+.drops{position:fixed;inset:0;z-index:4;overflow:hidden;pointer-events:none}
+.drops svg{position:absolute;width:260px;height:260px;margin:-130px;overflow:visible;fill:none;stroke-width:1.2}
+.drops path{vector-effect:non-scaling-stroke;opacity:0;animation:drop 1.7s cubic-bezier(.16,.6,.35,1) calc(var(--k)*.17s) both}
+@keyframes drop{0%{transform:scale(.03);opacity:0}12%{opacity:var(--o)}100%{transform:scale(1);opacity:0}}
+/* planes en recuadros: Personalizado lleno y más grande */
+.plans{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}
+.plans article{padding:clamp(22px,2.4vw,34px);border:1px solid #A9A396;background:var(--bg)}
+.plans .main{padding:clamp(24px,3.2vw,46px);background:var(--blue);border-color:var(--blue);color:#fff}
+.plans .main h3{font-size:clamp(30px,2.8vw,42px)}.plans .main .price{font-size:clamp(50px,5.6vw,84px)}
+.plans .main dt,.plans .main .price small{color:#C3D8EA}.plans .main dl div{border-color:#ffffff55}
+.plans .btn{margin-top:auto}
+.plans .main .btn{align-self:flex-start;min-height:52px;padding:0 24px;background:#fff!important;color:var(--ink)!important;text-decoration:none}
+.plans .main .btn:hover{background:#E4ECF3!important}
+@media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}.climb .said{padding-bottom:210px}.said ul{margin-top:54px}.said li{width:270px;padding:0 20px;font-size:22px}.said svg{left:-9%;width:118%}.said li:nth-child(3){margin-left:2%}#filosofia{overflow-x:clip}}
+</style>
+</head>
+<body>
+<canvas id="map" aria-hidden="true"></canvas>
+<div class="bar" id="rail">
+  <a class="brand" href="#inicio">The Uphill Space</a>
+  <nav id="nav" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#metodo">Cómo trabajo</a><a href="#filosofia">Filosofía</a><a href="#planes">Planes</a><a href="#yo">Quién soy</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><i hidden></i></nav>
+  <span class="alt" id="alt">+0 m</span>
+  <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menú</button>
+  <i id="bar"></i>
+</div>
+
+<section class="hero" id="inicio"><div class="stage">
+  <div class="open" id="open">
+    <h1>Fuerza para deportes de montaña</h1>
+    <p>Planificación de gimnasio y seguimiento online para esquí de travesía, freeride, freeski, esquí alpino, MTB, downhill, trail running, escalada o triatlón.</p>
+    <a class="btn" href="https://wa.me/5492944904137">Escribime por WhatsApp</a>
+  </div>
+</div></section>
+
+<section class="method" id="metodo"><div class="stage">
+  <h2 id="mt">Cómo trabajo</h2>
+  <div class="steps" id="steps"><article><p class="mono">Antes de empezar</p><h3>Ficha de alta</h3><p>Me contás qué hacés, qué estás preparando, cómo venís entrenando y si arrastrás alguna lesión. Te lleva unos 10 minutos.</p></article><article><p class="mono">Antes de decidir</p><h3>Entrevista</h3><p>Nos vemos en persona u online. Evaluamos cómo estás, hablamos de tu objetivo y vemos si lo que ofrezco es una buena opción para vos. Si no lo es, te lo digo.</p></article><article><p class="mono">Inicio del bloque</p><h3>Tu primer bloque</h3><p>Lo diseño de cero con la ficha y lo que vimos en la entrevista. Te queda en The Uphill Space App, con cada sesión y cada ejercicio.</p></article><article><p class="mono">Todas las semanas</p><h3>Seguimiento y ajuste</h3><p>Registrás las cargas, me contás cómo te sentiste y me mandás videos. Ajusto cada semana, o cuando haga falta, y te digo por qué. Buscamos que sea lo más real posible, como si yo estuviera en el gimnasio con vos.</p></article><article><p class="mono">Final del bloque</p><h3>Informe de cierre</h3><p>Te mando un informe con lo que completaste, tus marcas y cómo leo yo el bloque. De ahí armamos el próximo, según cómo respondiste y tu calendario.</p></article></div>
+</div></section>
+
+<section class="light" id="filosofia"><div class="wrap">
+  <h2>El esfuerzo necesita dirección</h2>
+  <div class="tri"><div><h3>Método</h3><p>Adherencia: un plan que puedas sostener. Intensidad: el esfuerzo necesario para que el cuerpo se adapte. Especificidad: tus necesidades y las de tu deporte.</p></div><div><h3>Diseño</h3><p>Se planifica por bloques, según tu deporte, tus objetivos, tus necesidades y tu calendario.</p></div><div><h3>Filosofía</h3><p>La constancia le gana a la semana perfecta. El esfuerzo y la disciplina los ponés vos. Yo me ocupo de que vayan para el mismo lado.</p></div></div>
+  <div class="duo"><div class="bw"><img src="img/pizarra.jpg" alt="Pizarra del gimnasio con la programación escrita a mano" loading="lazy" width="1500" height="893"><video class="band" muted loop playsinline preload="none" poster="vid/sentadilla.jpg" src="vid/sentadilla.mp4" width="640" height="800" aria-label="Sentadilla frontal con barra en el gimnasio"></video></div>
+  <div class="climb"><video id="climb" muted loop playsinline preload="none" aria-label="Dos corredores bajan por un terreno de roca en la montaña"></video><div class="said"><h3 class="mono">Lo que me cuentan los atletas después de un tiempo</h3><ul id="said"><li><span>Confían más en su cuerpo</span></li><li><span>Tienen menos dolores</span></li><li><span>Se sienten más fuertes de la cabeza</span></li><li><span>Duran más en el terreno</span></li></ul></div></div></div>
+</div></section>
+
+<section class="light" id="app"><div class="wrap">
+  <h2>Todo queda en la app</h2>
+  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><img src="img/app-hoy.webp" alt="Pantalla de la app con la semana y la sesión del día: sentadilla frontal, peso muerto rumano, plancha lateral, overhead squat y elevación de talones" loading="lazy" width="780" height="1600"><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion.webp" alt="Pantalla de una sesión con la nota del coach, el video del ejercicio y las series de overhead squat cargadas" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>Mi nota arriba, el video de cada ejercicio y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion.webp" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
+  <p class="note">Pantallas de The Uphill Space App con datos de ejemplo.</p>
+</div></section>
+
+<section class="light" id="planes"><div class="wrap">
+  <h2>Dos formas de trabajar</h2>
+  <div class="plans"><article class="main"><h3>Personalizado</h3><p class="price">USD 85 <small>por mes, sin mínimo de meses</small></p><p>Tu plan, y yo siguiéndolo de cerca toda la temporada.</p><dl><div><dt>Planificación</dt><dd>De cero, a medida</dd></div><div><dt>Seguimiento</dt><dd>Todas las semanas</dd></div><div><dt>Ajustes</dt><dd>Todas las semanas, o cuando haga falta</dd></div><div><dt>Video</dt><dd>Me mandás los que quieras</dd></div><div><dt>Contacto</dt><dd>Directo conmigo. Respondo dentro de las 24 horas hábiles</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Personalizado</a></article><article class=""><h3>Autónomo</h3><p class="price">USD 50 <small>pago único por bloque</small></p><p>Un bloque a tu medida. Lo llevás vos.</p><dl><div><dt>Planificación</dt><dd>A medida, con tu ficha de alta</dd></div><div><dt>Duración</dt><dd>De 6 a 8 semanas</dd></div><div><dt>Seguimiento y ajustes</dt><dd>No incluye</dd></div><div><dt>Consultas</dt><dd>Sí, por dudas puntuales</dd></div><div><dt>Acceso a la app</dt><dd>Durante el bloque y 2 semanas más</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Autónomo</a></article></div>
+  <p class="pay">Valores desde enero de 2027. Podés pagar en dólares por Zelle, Wise o PayPal, o en pesos al promedio entre compra y venta del dólar blue del día.</p>
+</div></section>
+
+<figure class="gym"><img src="img/gimnasio-vacio.jpg" alt="Gimnasio en un altillo de madera, con rack, mancuernas y barras" loading="lazy" width="2016" height="1512"><figcaption class="mono">The Uphill Space, Bariloche, Patagonia Argentina. Espacio privado.</figcaption></figure>
+
+<section class="light" id="yo"><div class="wrap me">
+  <img src="img/yo.jpg" alt="Manuel en primer plano en una cumbre nevada, con casco y esquís, y dos compañeros atrás" loading="lazy" width="1200" height="1600">
+  <div><h2>Manuel da Silva Évora</h2>
+  <p>Soy entrenador especializado en fuerza para deportes de montaña, entrenador del equipo nacional de freeski de Argentina, instructor de esquí nivel 3 de AADIDESS e ingeniero en sistemas.</p>
+  <dl class="cv"><div><dt>Equipo nacional</dt><dd>Freeski, Argentina. Cristobal Colombo, Ulises Dobal y Mateo Bonacalza</dd></div><div><dt>Máster, en curso</dt><dd>Alto Rendimiento Deportivo, Comité Olímpico Español</dd></div><div><dt>Entrenador</dt><dd>Instructorado en musculación y entrenador personal, Enzima, Miguel Lupiañez</dd></div><div><dt>Esquí</dt><dd>Instructor nivel 3, AADIDESS</dd></div><div><dt>Ingeniería</dt><dd>Sistemas de Información, Universidad Tecnológica Nacional</dd></div></dl></div>
+</div></section>
+
+<section class="light" id="preguntas"><div class="wrap">
+  <h2>Preguntas</h2><div class="faq"><details><summary>¿Esto es para mí?</summary><p>Sí, si hacés un deporte de montaña o de resistencia, tenés un objetivo concreto y ya tenés experiencia en el gimnasio. Lo que hacemos es ordenar tus estímulos semanales, dirigir mejor tu trabajo de fuerza y mirar tu entrenamiento desde una perspectiva que nunca tuviste.</p></details><details><summary>¿También planificás mi deporte?</summary><p>No. Yo me ocupo de la fuerza y la preparación física en el gimnasio. Si tenés entrenador en tu deporte, trabajo a la par: coordinamos las cargas para que las dos partes sumen.</p></details><details><summary>Mi equipo ya me da una rutina de gimnasio. ¿Qué cambia?</summary><p>Una rutina de equipo suele ser la misma para todos. Acá la fuerza se arma alrededor de tus entrenamientos, tus lesiones y tus fechas. En Personalizado, además, cambia según cómo respondés.</p></details><details><summary>¿Qué necesitás de mí?</summary><p>Feedback constante, como si estuviéramos juntos en el gimnasio. Registrá tus cargas y contame cómo te sentiste. Un “llegué muerto al lunes” me sirve tanto como los kilos.</p></details><details><summary>Tengo una lesión. ¿Puedo empezar?</summary><p>Sí. Contámelo en la ficha y lo coordinamos con tu kinesiólogo. Si alguna respuesta del cuestionario de salud lo indica, te pido un apto médico antes de arrancar.</p></details><details><summary>¿Qué pasa si viajo o me salteo una semana?</summary><p>No es ideal armar un plan alrededor de un viaje, pero se puede adaptar. Si ya sabés que vas a viajar, ponelo en la ficha. Si surge después, en Personalizado me avisás y reacomodo las sesiones.</p></details><details><summary>¿Cómo empiezo?</summary><p>Completás la ficha de alta, o me escribís por WhatsApp si antes querés preguntarme algo. Después tenemos una entrevista, en persona u online, para ver si es una buena opción para vos. Si arrancamos, coordinamos el pago y armo tu primer bloque.</p></details></div>
+</div></section>
+
+<section class="contact" id="contacto"><div class="stage">
+  <div class="in" id="fin">
+    <h2>Contame qué estás preparando</h2>
+    <p>Completá la ficha de alta, te lleva unos 10 minutos. Te respondo yo, dentro de las 24 horas hábiles.</p>
+    <div class="acts"><a class="btn" href="https://alta.theuphillspace.com" target="_blank" rel="noopener">Completar la ficha</a><a class="alt" href="https://wa.me/5492944904137">O escribime por WhatsApp</a></div>
+  </div>
+  <p class="mono">+54 9 2944 904137 &nbsp; <a href="https://www.instagram.com/mdasilvaevora/">@mdasilvaevora</a></p>
+</div></section>
+
+<script>
+{
+const $=i=>document.getElementById(i),cv=$('map'),g=cv.getContext('2d');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
+const img=src=>{const i=new Image();i.onload=()=>dirty=true;i.src=src;return i};
+let W=0,H=0,VH=0,D=1,dirty=true,last=0,y=scrollY,mx=0,my=0,px=0,py=0,pow=0,S={};
+// videos de dron: vertical en celular, horizontal en computadora; si no arrancan, queda su primer cuadro
+const tall=innerWidth<innerHeight;
+function film(name){
+  const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.className='src';v.setAttribute('aria-hidden','true');document.body.append(v);
+  return{v,still:img('vid/'+name+'.jpg'),load(){if(calm||v.src)return;v.src='vid/'+name+'.mp4';if(v.requestVideoFrameCallback){const f=()=>{dirty=true;v.requestVideoFrameCallback(f)};v.requestVideoFrameCallback(f)}},get im(){return v.readyState>1&&v.currentTime>0?v:this.still}};
+}
+const climb=film(tall?'portada-m':'portada-d'),flight=film(tall?'ladera-m':'ladera-d');
+// video junto a las frases de los atletas: el mismo en computadora y celular
+{const v=$('climb'),n='terreno';v.className='band';v.poster='vid/'+n+'.jpg';v.src='vid/'+n+'.mp4'}
+const run=(v,on)=>{if(calm||!v.src&&!v.currentSrc)return;if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()};
+const seen=new IntersectionObserver(es=>es.forEach(e=>run(e.target,e.isIntersecting)));document.querySelectorAll('video.band').forEach(v=>seen.observe(v));
+const peak=film(tall?'cierre-m':'cierre-d');
+const links=[...document.querySelectorAll('#nav a')],arts=[...$('steps').children],ids=links.map(a=>a.hash.slice(1));
+
+// medidas: se recalculan al cambiar de tamaño o al abrir una pregunta
+function measure(){
+  D=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;VH=innerHeight;
+  if(cv.width!==Math.round(W*D)||cv.height!==Math.round(H*D)){cv.width=Math.round(W*D);cv.height=Math.round(H*D)}
+  for(const i of ids){const e=$(i);S[i]={top:e.offsetTop,h:e.offsetHeight}}
+  S.end=document.documentElement.scrollHeight-VH;dirty=true;
+}
+const ro=new ResizeObserver(measure);ro.observe(document.body);ro.observe(cv);
+
+// relieve: ruido suave en coordenadas del mapa
+const R=new Float32Array(65536);{let s=7;for(let i=0;i<65536;i++){s=(s*16807)%2147483647;R[i]=s/2147483647}}
+function noise(x,y){const i=Math.floor(x),j=Math.floor(y);let u=x-i,v=y-j;u=u*u*(3-2*u);v=v*v*(3-2*v);
+  const r=(j&255)<<8,q=((j+1)&255)<<8,m=i&255,n=(i+1)&255,a=R[r|m],b=R[r|n],c=R[q|m],d=R[q|n];
+  return a+(b-a)*u+(c-a)*v+(a-b-c+d)*u*v}
+let F=new Float32Array(1);
+function contours(t,camx,camy,hill){                    // devuelve [curvas finas, curvas maestras]
+  const s=W<700?10:13,nx=Math.ceil(W/s)+1,ny=Math.ceil(H/s)+1,z=W<700?170:250,thin=new Path2D,bold=new Path2D;
+  if(F.length<nx*ny)F=new Float32Array(nx*ny);
+  let lo=9,hi=-9;
+  for(let j=0;j<ny;j++)for(let i=0;i<nx;i++){
+    const X=i*s,Y=j*s,wx=(X+camx)/z,wy=(Y+camy)/z;
+    let v=noise(wx+t*.04,wy)*.75+noise(wx*2.3-t*.03,wy*2.3+40)*.22;
+    if(hill.a>.01){const dx=(X-hill.x)/hill.r,dy=(Y-hill.y)/hill.r;v+=hill.a*Math.exp(-(dx*dx+dy*dy)*.32)}
+    if(pow>.01){const qx=X-px,qy=Y-py;v+=.2*pow*Math.exp(-(qx*qx+qy*qy)/15000)}
+    F[j*nx+i]=v;if(v<lo)lo=v;if(v>hi)hi=v;
+  }
+  for(let k=0;k<30;k++){
+    const L=.05+k*.12;if(L<lo||L>hi)continue;const p=k%5===0?bold:thin;
+    for(let j=0;j<ny-1;j++)for(let i=0;i<nx-1;i++){
+      const o=j*nx+i,a=F[o],b=F[o+1],c=F[o+nx+1],d=F[o+nx],q=(a>L)|(b>L)<<1|(c>L)<<2|(d>L)<<3;
+      if(q===0||q===15)continue;
+      const X=i*s,Y=j*s,tx=X+s*(L-a)/(b-a),ry=Y+s*(L-b)/(c-b),bx=X+s*(L-d)/(c-d),ly=Y+s*(L-a)/(d-a);
+      if(q===5||q===10){p.moveTo(X,ly);p.lineTo(tx,Y);p.moveTo(X+s,ry);p.lineTo(bx,Y+s)}
+      else if(q===1||q===14){p.moveTo(X,ly);p.lineTo(tx,Y)}
+      else if(q===2||q===13){p.moveTo(tx,Y);p.lineTo(X+s,ry)}
+      else if(q===3||q===12){p.moveTo(X,ly);p.lineTo(X+s,ry)}
+      else if(q===4||q===11){p.moveTo(X+s,ry);p.lineTo(bx,Y+s)}
+      else if(q===6||q===9){p.moveTo(tx,Y);p.lineTo(bx,Y+s)}
+      else{p.moveTo(X,ly);p.lineTo(bx,Y+s)}
+    }
+  }
+  return[thin,bold];
+}
+function ink(c,rgb,a){g.lineJoin='round';g.strokeStyle='rgba('+rgb+','+.3*a+')';g.lineWidth=.8;g.stroke(c[0]);g.strokeStyle='rgba('+rgb+','+.3*a+')';g.lineWidth=.8;g.stroke(c[1])}
+
+// foto a pantalla completa: o = opacidad, z = acercamiento, fx = qué parte queda a la vista
+function shot(im,o,z,fx,sky){
+  const iw=im.videoWidth||im.naturalWidth,ih=im.videoHeight||im.naturalHeight;if(!iw||o<.01)return;
+  const q=Math.max(W/iw,H/ih)*z,w=iw*q,h=ih*q;
+  g.globalAlpha=o;if(sky){g.fillStyle=sky;g.fillRect(0,0,W,H)}
+  g.drawImage(im,(W-w)*fx,(H-h)/2,w,h);g.globalAlpha=1;
+}
+
+// sendero de las cinco etapas
+const WP=[[0,0],[330,330],[-40,640],[290,1000],[-40,1330]],TR=[];
+for(let i=0;i<4;i++){const p=j=>WP[cl(j,0,4)],[a,b,c,d]=[p(i-1),p(i),p(i+1),p(i+2)];
+  for(let k=0;k<40;k++){const t=k/40,f=n=>.5*(2*b[n]+(c[n]-a[n])*t+(2*a[n]-5*b[n]+4*c[n]-d[n])*t*t+(3*b[n]-a[n]-3*c[n]+d[n])*t*t*t);
+    TR.push([f(0)+14*Math.sin(TR.length*.55),f(1)+9*Math.cos(TR.length*.8)])}}
+TR.push(WP[4]);WP.forEach((w,i)=>TR[i*40]=w);
+const spot=u=>{const f=cl(u,0,4)*40,i=Math.min(159,Math.floor(f)),r=f-i;return[mix(TR[i][0],TR[i+1][0],r),mix(TR[i][1],TR[i+1][1],r)]};
+
+function draw(t){
+  const small=W<1000;
+  // --- inicio: curvas solas, la cumbre se acerca, el mapa se vuelve foto y después sendero
+  const p=cl(y/(S.inicio.h-VH)),k=ease(cl(p/.4)),c=ease(cl((p-.68)/.32));
+  const ax=small?W*.62:W*.6,ay=small?H*.3:H*.47;                       // ancla del sendero
+  const x0=small?W*.62:W*.76,y0=small?H*.3:H*.42,hr=(small?Math.min(W*.6,H*.36):Math.min(W*.34,H*.6))*.45;
+  const hx=mix(mix(x0,W/2,k),ax,c),hy=mix(mix(y0,H/2,k),ay,c),fo=cl((p-.16)/.17)*cl((.96-p)/.17);
+  // --- método: u recorre las etapas 0..4
+  const M=S.metodo,mr=M.h-VH,mp=cl((y-M.top)/mr),raw=cl((mp-.03)/.9)*4.999,st=Math.floor(raw),fr=raw-st;
+  const u=Math.min(4,st+ease(cl((fr-.55)/.45))),near=Math.round(u);
+  const ra=cl((y-M.top+VH*.42)/(VH*.3))*(1-cl((y-M.top-mr)/(VH*.5)));
+  const pos=spot(u),k1=small?.62:1;
+  // --- cierre
+  const C=S.contacto,q=ease(cl((y-C.top+VH*.15)/(C.h-VH+VH*.05)));
+  // --- mapa
+  const away=y<M.top?y:Math.max(M.top,y-mr),cx=pos[0]*k1,cy=away*.28+pos[1]*k1+600;
+  const end=q>0,hill=end?{x:small?W*.6:W*.78,y:small?H*.29:H*.48,r:90*mix(.6,small?1.2:2.2,q),a:1.1*q}:{x:hx,y:hy,r:hr*mix(1+3*k,.4,c),a:1.15*(1-c)};
+  g.setTransform(D,0,0,D,0,0);g.imageSmoothingQuality='high';g.fillStyle='#24221F';g.fillRect(0,0,W,H);
+  const cover=fo===1;
+  const inM=p>.5&&y<M.top+M.h;                                            // el vuelo acompaña las cinco etapas
+  climb.load();if(y>10)flight.load();run(climb.v,p<1);run(flight.v,inM);if(y>C.top-VH*2.5)peak.load();run(peak.v,C.top-y<H+120);
+  if(!cover){
+    const dim=a=>{g.fillStyle='rgba(28,27,25,'+a+')';g.fillRect(0,0,W,H)};
+    if(p<.5){shot(climb.im,1,1,.5);dim(.6)}
+    else if(inM){shot(flight.im,1,1,.5);dim(.52)}
+    const top=S.filosofia.top-y,bot=C.top-y,cream=top<H&&bot>-120,L=bot<-120?null:contours(t,cx,cy,hill);
+    if(L&&top>-120)ink(L,'243,244,245',1);
+  // --- sendero
+  if(ra>0){
+    const X=v=>ax+(v[0]-pos[0])*k1,Y=v=>ay+(v[1]-pos[1])*k1,n=u*40;
+    const go=(a,b)=>{g.beginPath();for(let i=a;i<=b;i++)i===a?g.moveTo(X(TR[i]),Y(TR[i])):g.lineTo(X(TR[i]),Y(TR[i]))};
+    g.save();g.beginPath();g.rect(0,64,W,(small?arts[near].offsetTop+$('steps').offsetTop-14:H)-64);g.clip();g.globalAlpha=ra;g.lineCap='round';g.lineJoin='round';
+    g.setLineDash([1,8]);g.lineWidth=1.5;g.strokeStyle='#F3F4F5';go(Math.floor(n),160);g.stroke();
+    g.setLineDash([]);g.lineWidth=2;g.strokeStyle='#A9C3DA';go(0,Math.floor(n));g.lineTo(ax,ay);g.stroke();
+    WP.forEach((w,i)=>{g.beginPath();g.arc(X(w),Y(w),4,0,7);g.fillStyle=i<=u+.02?'#F3F4F5':'#24221F';g.fill();g.lineWidth=1.2;g.strokeStyle='#F3F4F5';g.stroke()});
+    g.beginPath();g.arc(ax,ay,7,0,7);g.fillStyle='#F3F4F5';g.fill();
+    g.restore();g.globalAlpha=1;
+  }
+    if(bot<H+120)shot(peak.im,1,1,.5);
+    if(p<1||ra>0||bot<H+120){                                                // velo para que el texto se lea
+      const last=bot<H+120,v=small?g.createLinearGradient(0,H,0,H*(last?.2:.4)):g.createLinearGradient(0,0,W*(last?.85:.6),0),al=last||y<M.top+mr?1:0;
+      v.addColorStop(0,'rgba(36,34,31,'+.9*al+')');if(last)v.addColorStop(.5,'rgba(36,34,31,.74)');v.addColorStop(1,'rgba(36,34,31,0)');
+      g.fillStyle=v;g.fillRect(0,0,W,H);
+    }
+    if(cream){                                                         // suelo claro con borde de relieve
+      const edge=(b,sd)=>{const a=[];for(let x=0;x<=W+20;x+=20)a.push([x,b+(noise((x+cx)/210,sd)-.5)*170+(noise((x+cx)/60,sd+5)-.5)*34]);return a};
+      const A=edge(top,3),B=edge(bot,17).reverse(),Z=new Path2D;[...A,...B].forEach((v,i)=>i?Z.lineTo(v[0],v[1]):Z.moveTo(v[0],v[1]));Z.closePath();
+      g.save();g.clip(Z);g.fillStyle='#EFEDE6';g.fillRect(0,0,W,H);ink(L,'31,30,28',.42);g.restore();
+    }
+  }
+  if(p<1&&fo>0){shot(climb.im,fo,1,.5);g.fillStyle='rgba(20,24,32,'+.46*fo*cl((p-.3)/.1)+')';g.fillRect(0,0,W,H)}
+  // --- textos
+  const show=(e,o,dy=0)=>{e.style.opacity=o;e.style.visibility=o<.02?'hidden':'visible';if(dy!==null)e.style.transform='translateY('+dy+'px)'};
+  show($('open'),cl(1-p*8),-p*260);
+  show($('mt'),ra,null);
+  arts.forEach((e,i)=>{const o=i<st?0:i>st?0:(i===4?1:cl((.62-fr)/.14))*(i===0?ra:cl(fr/.14));show(e,o,i===st?(i===4?0:-cl((fr-.48)/.14)*30)+(i===0?0:(1-cl(fr/.14))*30):0)});
+  const f=$('fin');f.style.opacity=cl((q-.25)/.35);f.style.visibility=q<.25?'hidden':'visible';
+  // --- navegación
+  rail.classList.toggle('lt',y+90>S.filosofia.top&&y+30<S.contacto.top);
+  const m=Math.round(cl(y/S.end)*1000),lab='+'+m.toLocaleString('es-AR')+' m';$('alt').textContent=lab;
+  let cur=0;ids.forEach((i,j)=>{if(y+VH*.4>=S[i].top)cur=j});
+  if(cur!==draw.cur){draw.cur=cur;links.forEach((a,j)=>j===cur?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current'))}
+  $('bar').style.transform='scaleX('+cl(y/S.end)+')';
+}
+
+addEventListener('scroll',()=>dirty=true,{passive:true});
+addEventListener('pointermove',e=>{if(!pow){px=e.clientX;py=e.clientY}mx=e.clientX;my=e.clientY;pow=Math.max(pow,.02);hot=1},{passive:true});
+document.documentElement.addEventListener('pointerleave',()=>hot=0);
+let hot=0;
+function loop(n){
+  requestAnimationFrame(loop);if(!W||!S.end)return;
+  const d=scrollY-y,moving=Math.abs(d)>.4;
+  if(!dirty&&!moving&&(calm||n-last<30))return;
+  const dt=Math.min(60,n-last||16);last=n;dirty=false;
+  y=calm||!moving?scrollY:y+d*(1-Math.exp(-dt/85));                    // el dibujo sigue al scroll con inercia
+  const e=1-Math.exp(-dt/130);px+=(mx-px)*e;py+=(my-py)*e;if(pow)pow+=(hot-pow)*e;
+  draw(calm?0:n/1000);
+}
+// cada frase es una cumbre: sus curvas de nivel se dibujan al aparecer
+{const see=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');see.unobserve(e.target)}}),{threshold:.6});
+[...$('said').children].forEach((li,n)=>{let d='';
+  for(let k=0;k<5;k++){const q=.64+k*.09,P=[];for(let i=0;i<48;i++){const a=i/48*6.2832,c=Math.cos(a),u=Math.sin(a),w=q*(.92+.2*noise(20+n*9+c*1.1+k*.12,30+u*1.1));P.push([200+c*w*200,110+u*w*110])}
+    const m=i=>{const a=P[i%48],b=P[(i+1)%48];return((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1)};
+    d+='<path pathLength="1" style="--k:'+k+'" d="M'+m(47)+P.map((p,i)=>'Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m(i)).join('')+'Z"/>'}
+  li.insertAdjacentHTML('afterbegin','<svg viewBox="0 0 400 220" preserveAspectRatio="none" aria-hidden="true">'+d+'</svg>');see.observe(li)})}
+// gotas: al apoyar el dedo, siguiéndolo mientras desliza, y en computadora con el clic y la rueda
+if(!calm){const box=document.createElement('div');box.className='drops';box.setAttribute('aria-hidden','true');document.body.append(box);
+let lx=0,ly=0,lt=0,cx=innerWidth/2,cy=innerHeight/2,ls=scrollY;
+const drop=(x,y,rings,size,force)=>{lx=x;ly=y;lt=performance.now();
+  const el=document.elementFromPoint(x,y);if(!el)return;
+  const [r,g,b]=getComputedStyle(el).color.match(/[\d.]+/g),light=r*.3+g*.59+b*.11>130,seed=Math.random()*90;let d='';
+  for(let k=0;k<rings;k++){const R=128-k*24,P=[];for(let i=0;i<40;i++){const a=i/40*6.2832,c=Math.cos(a),u=Math.sin(a),w=R*(.74+.5*noise(seed+c*1.2+k*.1,seed+u*1.2));P.push([c*w,u*w*.86])}
+    const m=i=>{const a=P[i%40],b=P[(i+1)%40];return((a[0]+b[0])/2).toFixed(1)+' '+((a[1]+b[1])/2).toFixed(1)};
+    d+='<path style="--k:'+k+';--o:'+((.6-k*.1)*force).toFixed(2)+'" d="M'+m(39)+P.map((p,i)=>'Q'+p[0].toFixed(1)+' '+p[1].toFixed(1)+' '+m(i)).join('')+'Z"/>'}
+  box.insertAdjacentHTML('beforeend','<svg viewBox="-130 -130 260 260" style="left:'+x+'px;top:'+y+'px;width:'+size+'px;height:'+size+'px;margin:-'+size/2+'px;stroke:var('+(light?'--ice':'--blue')+')">'+d+'</svg>');
+  const w=box.lastChild;setTimeout(()=>w.remove(),2400);if(box.children.length>7)box.firstChild.remove()},o={passive:true};
+addEventListener('touchstart',e=>{if(e.touches.length===1)drop(e.touches[0].clientX,e.touches[0].clientY,4,260,1)},o);
+addEventListener('touchmove',e=>{const t=e.touches[0];if(e.touches.length===1&&Math.hypot(t.clientX-lx,t.clientY-ly)>80&&performance.now()-lt>140)drop(t.clientX,t.clientY,3,200,.8)},o);
+addEventListener('pointermove',e=>{if(e.pointerType==='mouse'){cx=e.clientX;cy=e.clientY}},o);
+addEventListener('pointerdown',e=>{if(e.pointerType==='mouse'&&!e.button)drop(e.clientX,e.clientY,4,260,1)},o);
+addEventListener('wheel',()=>{const n=performance.now();if(Math.abs(scrollY-ls)>220&&n-lt>320){ls=scrollY;drop(cx,cy,3,220,.8)}},o)}
+const rail=$('rail'),set=o=>{rail.classList.toggle('on',o);$('menu').setAttribute('aria-expanded',o)};
+$('menu').addEventListener('click',()=>set(!rail.classList.contains('on')));
+$('nav').addEventListener('click',()=>set(false));
+addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
+document.addEventListener('pointerdown',e=>{if(!rail.contains(e.target))set(false)});
+measure();requestAnimationFrame(loop);
+}
+</script>
+</body>
+</html>
