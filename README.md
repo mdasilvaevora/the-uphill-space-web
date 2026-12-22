@@ -1,8 +1,9 @@
 # The Uphill Space, sitio web
 
-Sitio estático de una sola página, publicado en https://www.theuphillspace.com con Netlify.
+Sitio estático de una sola página, publicado en https://theuphillspace.com con Netlify.
 
 - `sitio/`: lo que se publica (`index.html`, `img/`, `vid/`, `_headers`).
+- `sitio/app/`: la prueba interactiva de la app. Las sesiones de ejemplo están al principio de `app.js`; `ds.js` y `ds.css` son los componentes de la app.
 - `netlify.toml`: le indica a Netlify qué carpeta publicar. No hay build.
 
 ## Cómo se publica

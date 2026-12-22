@@ -5,10 +5,10 @@
 <title>The Uphill Space · Fuerza para deportes de montaña</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Planificación de gimnasio y seguimiento online para deportes de montaña: esquí de travesía, freeride, freeski, esquí alpino, MTB, downhill, trail running, escalada y triatlón.">
-<link rel="canonical" href="https://www.theuphillspace.com/">
+<link rel="canonical" href="https://theuphillspace.com/">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
 <meta property="og:title" content="The Uphill Space"><meta property="og:description" content="Planificación de gimnasio y seguimiento online para deportes de montaña: esquí de travesía, freeride, freeski, esquí alpino, MTB, downhill, trail running, escalada y triatlón.">
-<meta property="og:url" content="https://www.theuphillspace.com/"><meta property="og:image" content="https://www.theuphillspace.com/img/compartir.jpg">
+<meta property="og:url" content="https://theuphillspace.com/"><meta property="og:image" content="https://theuphillspace.com/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#24221F">
 <link rel="icon" href="icono.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -198,6 +198,13 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 .plans .main .btn{align-self:flex-start;min-height:52px;padding:0 24px;background:#fff!important;color:var(--ink)!important;text-decoration:none}
 .plans .main .btn:hover{background:#E4ECF3!important}
 @media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}.climb .said{padding-bottom:210px}.said ul{margin-top:54px}.said li{width:270px;padding:0 20px;font-size:22px}.said svg{left:-9%;width:118%}.said li:nth-child(3){margin-left:2%}#filosofia{overflow-x:clip}}
+/* prueba de la app */
+.try{margin-top:clamp(32px,4vw,52px)}.try .btn{min-height:52px;padding:0 24px;background:var(--blue)!important;color:#fff!important;text-decoration:none}.try+.note{margin-top:16px;max-width:36em}
+.demo{position:fixed;inset:0;width:min(402px,100vw);height:min(866px,96dvh);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
+.demo[open]{display:flex;flex-direction:column;gap:10px}.demo::backdrop{background:rgba(28,27,25,.82)}
+.demo button{align-self:flex-end;min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font:500 16px var(--body);cursor:pointer}
+.demo iframe{flex:1;min-height:0;width:100%;box-sizing:border-box;border:6px solid var(--rock);border-radius:34px;background:#FBFBFA}
+@media(max-width:720px){.demo{width:100vw;height:100dvh}.demo[open]{gap:0;background:var(--rock)}.demo iframe{border:0;border-radius:0}}
 </style>
 </head>
 <body>
@@ -232,9 +239,12 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 
 <section class="light" id="app"><div class="wrap">
   <h2>Todo queda en la app</h2>
-  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><img src="img/app-hoy.webp" alt="Pantalla de la app con la semana y la sesión del día: sentadilla frontal, peso muerto rumano, plancha lateral, overhead squat y elevación de talones" loading="lazy" width="780" height="1600"><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion.webp" alt="Pantalla de una sesión con la nota del coach, el video del ejercicio y las series de overhead squat cargadas" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>Mi nota arriba, el video de cada ejercicio y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion.webp" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
-  <p class="note">Pantallas de The Uphill Space App con datos de ejemplo.</p>
+  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><img src="img/app-hoy.webp" alt="Pantalla de la app con la semana y la sesión del día: front squat, clean pull desde el piso, prensa a una pierna, curl de isquios y elevación de gemelos" loading="lazy" width="780" height="1600"><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion.webp" alt="Pantalla de una sesión con la nota del coach, el video del ejercicio y las series de front squat cargadas" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>Mi nota arriba, el video de cada ejercicio y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion.webp" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
+  <p class="try"><a class="btn" id="try" href="app/">Probá la app</a></p>
+  <p class="note">Una semana de ejemplo: abrí una sesión, cargá tus series y mirá cómo queda. No hace falta crear una cuenta y no se guarda nada.</p>
 </div></section>
+
+<dialog class="demo" id="demo" aria-label="Prueba de The Uphill Space App"><button type="button" id="demo-x">Cerrar</button><iframe title="The Uphill Space App, con datos de ejemplo"></iframe></dialog>
 
 <section class="light" id="planes"><div class="wrap">
   <h2>Dos formas de trabajar</h2>
@@ -454,6 +464,15 @@ addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 document.addEventListener('pointerdown',e=>{if(!rail.contains(e.target))set(false)});
 measure();requestAnimationFrame(loop);
 }
+
+/* prueba de la app: se carga recién al abrirla */
+(()=>{const d=document.getElementById('demo'),f=d.querySelector('iframe'),b=document.getElementById('try');
+if(!d.showModal)return;
+b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();if(!f.src)f.src=b.href;d.showModal();document.documentElement.style.overflow='hidden'});
+d.addEventListener('close',()=>{document.documentElement.style.overflow=''});
+d.addEventListener('click',e=>{if(e.target===d)d.close()});
+document.getElementById('demo-x').addEventListener('click',()=>d.close());
+addEventListener('message',e=>{if(e.origin===location.origin&&e.data==='cerrar-prueba')d.close()})})();
 </script>
 </body>
 </html>
