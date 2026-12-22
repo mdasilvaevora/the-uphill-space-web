@@ -12,6 +12,8 @@ Cada cambio en `main` se publica solo en producción. Los cambios se preparan en
 
 Cada publicación en producción gasta 15 créditos de Netlify y las vistas previas no gastan, así que conviene juntar varios cambios en un mismo pull request.
 
+Después de publicar, comprobar que el sitio cambió: Netlify a veces marca la publicación como "Skipped" y deja la versión anterior. Se relanza desde Deploys, con "Trigger deploy", o con el próximo cambio en `main`.
+
 Para verlo en la computadora: `python3 -m http.server -d sitio`.
 
 Las imágenes y los videos quedan 7 días en la caché del navegador (`sitio/_headers`). Al cambiar uno, ponerle un nombre nuevo (`app-hoy-2.webp`, `app-hoy-3.webp`) y actualizarlo en `index.html`.
