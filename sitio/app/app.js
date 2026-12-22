@@ -55,7 +55,7 @@
           }],
         ]],
         ['Fuerza principal', [
-          ['Barbell Front Rack Reverse Lunge', 4, 6, { kg: 35, rpe: 7, descanso: 120 }],
+          ['Barbell Front Rack Reverse Lunge', 4, 6, { kg: 35, rpe: 7, descanso: 120, devolucion: 'Bien ahí. La próxima subí a 37,5.' }],
           ['Weighted Chin Up', 4, '4–12', { kg: [7.5, 7.5, 0, 0], rpe: '8–10', descanso: 150, nota: 'Las 2 primeras series con lastre y pesadas (RPE 8). Las 2 últimas sin lastre y al fallo: si pasás las reps marcadas, anotá las que hiciste.' }],
         ]],
         ['Fuerza secundaria', [
@@ -81,6 +81,36 @@
       ],
     },
   ];
+
+  // Video de YouTube de cada ejercicio, el mismo que tiene en la app.
+  const VIDEOS = {
+    'Inchworms': '0HFXsIMKqUg',
+    'Hollow Rock': 'p7j02V1fIzU',
+    'Pike Push Up': 'vmpXeWlnHFo',
+    'Box Handstand Plate Walk': '36U8xoMrcKQ',
+    'Strict Handstand Push Up': '0wDEO6shVjc',
+    'Wall Facing Handstand Hold': 'hUC_f45ZStI',
+    'Barbell Seal Row': 'UzOhDqu-5Tw',
+    'Offset Barbell Single Leg Deadlift': 'lIiRqIF8g84',
+    'Barbell Skullcrusher': 'l3rHYPtMUo8',
+    'Dumbbell Lateral Flexion': 'SzXd8aHZIMk',
+    'Feet Elevated Stir The Pot': '99-MOqIJFQk',
+    'Good Morning': 'YA-h3n9L4YU',
+    'Single Leg Broad Jump': 'Of9XJPiGV0U',
+    'Depth Jump': 'DxzbXy0lC6Y',
+    'Clean & Jerk': 'PjY1rH4_MOA',
+    'Barbell Front Rack Reverse Lunge': 'Vlgh0ImT5oU',
+    'Weighted Chin Up': '6k6_0nEeMc0',
+    'Seated Barbell Calf Raise': 'pEhcaxpvcOA',
+    'Pull Up Lock Off Leg Raises': 'EbE_OusSDug',
+    'Incline Dumbbell Bench Press': 'Fv5EYoJfRt4',
+    'Cable Lat Pulldown Supinated Grip': 'bGCoh8-nv5c',
+    'Weighted Push Up': 'G0hZD0DGeTA',
+    'Bent Over Dumbbell Rear Delt Fly': 'hf7jnF45N_I',
+    'Chest Supported Dumbbell Lateral Raises': 'tzDR3OI_n9U',
+    'Back to Wall Barbell Biceps Curl': 'LiEYf5TrJHc',
+    'Single Arm Barbell Farmer Carry': 'diFKABIda34',
+  };
 
   const num = (n) => String(n).replace('.', ',');
   const DIAS = ['Domingo', 'Lunes', 'Martes', 'Miércoles', 'Jueves', 'Viernes', 'Sábado'];
@@ -122,6 +152,15 @@
     return { total: series.length, hechas: series.filter((x) => x.estado === 'ok').length };
   };
 
+  function Video({ nombre }) {
+    const [ver, setVer] = useState(false);
+    const id = VIDEOS[nombre];
+    return h('div', { className: 'video' }, ver
+      ? h('iframe', { src: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`, title: 'Video: ' + nombre, allow: 'autoplay; encrypted-media; fullscreen', allowFullScreen: true, referrerPolicy: 'strict-origin-when-cross-origin' })
+      : h('button', { type: 'button', onClick: () => setVer(true), 'aria-label': 'Ver video: ' + nombre },
+        h('img', { src: `https://img.youtube.com/vi/${id}/hqdefault.jpg`, alt: '', loading: 'lazy' }), h('i', { 'aria-hidden': true }, '▶')));
+  }
+
   const Nota = ({ titulo = 'Nota del coach', texto }) => h('div', { className: 'nota' }, h(U.MetaLabel, null, titulo), h('p', null, texto));
 
   function Ejercicio({ e, cambiar }) {
@@ -139,6 +178,7 @@
     const frase = `${e.s} series de ` + (e.reps == null ? `${e.seg} segundos` : `${e.reps} repeticiones` + (e.seg ? ` de ${e.seg} segundos` : ''))
       + (e.cargas.length ? `, con ${kilos}` : '');
     return h(U.EjercicioCard, { n: e.n, letra: e.letra, nombre: e.nombre, completo },
+      h(Video, { nombre: e.nombre }),
       e.nota && h(Nota, { texto: e.nota }),
       e.filmar && h(Nota, { titulo: 'Filmar', texto: 'Filmá este ejercicio y mandale el video a tu coach.' }),
       h(U.LineaDosis, { partes, frase }),

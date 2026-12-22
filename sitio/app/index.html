@@ -28,6 +28,10 @@ body{background:var(--surface-page)}
 .lista p b{flex:none;width:20px;font-family:var(--font-display);color:var(--primario)}
 .nota{display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:var(--radius-md);background:var(--surface-section);font-size:14px;line-height:1.45}
 .nota p{margin:0}
+.video{position:relative;aspect-ratio:16/9;overflow:hidden;border:1px solid var(--border-card);border-radius:8px;background:#000}
+.video button{display:block;width:100%;height:100%;padding:0;border:0;background:none;cursor:pointer}
+.video img,.video iframe{display:block;width:100%;height:100%;border:0;object-fit:cover}
+.video i{position:absolute;inset:0;margin:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(36,36,34,.7);color:#fff;font-style:normal}
 .filas{display:flex;flex-direction:column;gap:8px}
 .chico{font-size:13px;color:var(--text-secondary)}
 </style>
