@@ -146,6 +146,21 @@
     if (s) inicial[fechaDe(i)] = { nombre: s.nombre, bloques: armar(s, hecha), completada: hecha };
   }
 
+  // Con #E3 en la dirección, la prueba abre la sesión de hoy con todo hecho hasta la serie 3 del ejercicio E.
+  // Así sigue donde quedó el teléfono de la página. #sola-E3 es la muestra que corre en ese teléfono.
+  const sola = location.hash.startsWith('#sola') && parent !== window;
+  const desde = /^#(?:sola-)?([A-Z])(\d+)$/.exec(location.hash);
+  const letra = desde && desde[1];
+  const MENSAJE = 'Me quedaban dos más. Te mandé el video.';
+  if (desde) {
+    const n = letra.charCodeAt(0) - 64, k = Number(desde[2]);
+    for (const e of inicial[HOY].bloques.flatMap((b) => b.ejercicios)) {
+      e.series.forEach((x, i) => { if (e.n < n || (e.n === n && i < k)) Object.assign(x, { estado: 'ok', rpe: tope(e.rpe) }); });
+      if (e.n === n && e.devolucion && k === e.s) e.comentario = MENSAJE;
+      if (sola) e.espera = true; // en la muestra, el coach contesta después del mensaje
+    }
+  }
+
   const lista = (sesion) => sesion.bloques.flatMap((b) => b.ejercicios);
   const contar = (ejs) => {
     const series = ejs.flatMap((e) => e.series);
@@ -191,7 +206,7 @@
         }))),
       e.descanso && h('span', { className: 'chico' }, 'Descanso ' + e.descanso + ' s'),
       h(U.Textarea, { variant: 'flat', rows: 1, value: e.comentario, placeholder: 'Contame cómo te fue', 'aria-label': 'Comentario de ' + e.nombre, onChange: (ev) => cambiar({ comentario: ev.target.value }) }),
-      completo && e.devolucion && h(U.ComentarioCoach, { texto: e.devolucion }),
+      completo && !e.espera && e.devolucion && h(U.ComentarioCoach, { texto: e.devolucion }),
       e.ultima && !completo && h(U.UltimaVez, { fecha: e.ultima.fecha, series: e.ultima.series.map(([reps, c, rpe]) => ({ reps, carga: num(c), rpe })) }));
   }
 
@@ -228,10 +243,11 @@
               s.completada ? 'ver sesión' : contar(lista(s)).hechas ? 'seguir' : 'empezar'))))));
   }
 
+  let cambiarMuestra; // la muestra cambia el ejercicio sin pasar por el teclado
   function App() {
     const [sesiones, setSesiones] = useState(inicial);
     const [dia, setDia] = useState(HOY);
-    const [abierta, setAbierta] = useState(false);
+    const [abierta, setAbierta] = useState(!!desde);
     const [aviso, setAviso] = useState('');
     const cerrarAviso = useRef(() => setAviso('')).current;
     const cambiar = (parche) => setSesiones((t) => ({ ...t, [dia]: { ...t[dia], ...parche } }));
@@ -241,6 +257,11 @@
       if (completada) setAbierta(false);
       setAviso(completada ? 'Sesión completada' : 'Sesión reabierta');
     };
+    cambiarMuestra = (parche) => setSesiones((t) => ({ ...t, [HOY]: { ...t[HOY], bloques: t[HOY].bloques.map((b) => ({ ...b, ejercicios: b.ejercicios.map((e) => (e.letra === letra ? { ...e, ...parche } : e)) })) } }));
+    useEffect(() => {
+      const filas = desde && document.querySelectorAll('.filas')[letra.charCodeAt(0) - 65];
+      if (filas && letra !== 'A') document.querySelector('.scroll').scrollTop = filas.parentElement.offsetTop - document.querySelector('.scroll').offsetTop - 12;
+    }, []);
     // Escape cierra la prueba cuando está dentro del sitio.
     useEffect(() => {
       const tecla = (e) => e.key === 'Escape' && parent !== window && parent.postMessage('cerrar-prueba', location.origin);
@@ -254,4 +275,74 @@
   }
 
   ReactDOM.createRoot(document.getElementById('app')).render(h(App));
+
+  // Muestras que corren solas en los teléfonos de la página. Empiezan cuando la página avisa que se ven.
+  if (sola) {
+    const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const avisar = (que) => parent.postMessage(que, location.origin);
+    const dedo = document.createElement('div');
+    dedo.className = 'dedo';
+    const ir = async (el) => {
+      const r = el.getBoundingClientRect();
+      dedo.style.transform = `translate(${r.left + r.width / 2}px,${r.top + r.height / 2}px)`;
+      dedo.style.opacity = 1;
+      await espera(950);
+    };
+    const tocar = async (el) => {
+      await ir(el);
+      dedo.classList.add('toca');
+      await espera(180);
+      el.click();
+      await espera(220);
+      dedo.classList.remove('toca');
+    };
+    const ficha = () => document.querySelectorAll('.filas')[letra ? letra.charCodeAt(0) - 65 : 0].parentElement;
+    const serie = (n) => ficha().querySelector(`[aria-label="Confirmar serie ${n}"]`);
+    // sube la ficha hasta que el borde de abajo de el quede a esa altura, por encima del cartel de la página
+    const subir = async (el, y) => {
+      const caja = document.querySelector('.scroll');
+      caja.scrollBy({ top: Math.max(0, el.getBoundingClientRect().bottom - y), behavior: 'smooth' });
+      await espera(800);
+    };
+    const muestras = {
+      // abre la sesión y hace la primera serie
+      hoy: async () => {
+        await tocar([...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'empezar'));
+        await espera(900);
+        await tocar(serie(1));
+        await espera(700);
+        await ir(serie(2));
+        dedo.classList.add('espera');
+      },
+      // carga la cuarta serie y deja la última esperando
+      E: async () => {
+        await subir(serie(5), 640);
+        await tocar(serie(4));
+        await espera(700);
+        await ir(serie(5));
+        dedo.classList.add('espera');
+      },
+      // termina el ejercicio, le escribe al coach y el coach contesta
+      F: async () => {
+        await subir(ficha().querySelector('textarea'), 560);
+        await tocar(serie(4));
+        await espera(400);
+        await tocar(ficha().querySelector('textarea'));
+        dedo.style.opacity = 0;
+        for (let i = 3; i < MENSAJE.length + 3; i += 3) { cambiarMuestra({ comentario: MENSAJE.slice(0, i) }); await espera(75); }
+        await espera(900);
+        cambiarMuestra({ espera: false });
+        await espera(100);
+        await subir(ficha(), 660);
+      },
+    };
+    const correr = async () => {
+      document.body.append(dedo);
+      await espera(400);
+      await muestras[letra || 'hoy']();
+      avisar('muestra-lista');
+    };
+    addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'muestra-arrancar') correr(); }, { once: true });
+    requestAnimationFrame(() => setTimeout(() => avisar('muestra-cargada'), 100));
+  }
 })();
