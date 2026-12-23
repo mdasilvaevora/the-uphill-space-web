@@ -287,7 +287,7 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 
 <section class="light" id="app"><div class="wrap">
   <h2>Todo queda en la app</h2>
-  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><div class="vivo" id="vivo"><img src="img/app-hoy-2.webp" alt="Pantalla de la app con la semana y la sesión del día: nueve ejercicios, entre ellos saltos a una pierna, clean &amp; jerk, zancadas con barra y dominadas con lastre" loading="lazy" width="780" height="1600"><button type="button" id="seguir" aria-label="Probar la app"><span>Seguí vos</span></button></div><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion-2.webp" data-desde="E3" alt="Pantalla de una sesión con el video del ejercicio, la nota del coach y las series de clean &amp; jerk a medio cargar" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>El video de cada ejercicio, mi nota y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion-2.webp" data-desde="F4" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
+  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><div class="vivo" id="vivo"><img src="img/app-hoy-2.webp" alt="Pantalla de la app con la semana y la sesión del día: nueve ejercicios, entre ellos saltos a una pierna, clean &amp; jerk, zancadas con barra y dominadas con lastre" loading="lazy" width="780" height="1600"><button type="button" id="seguir" aria-label="Probar la app"><span>Probá la app</span></button></div><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion-2.webp" data-desde="E3" alt="Pantalla de una sesión con el video del ejercicio, la nota del coach y las series de clean &amp; jerk a medio cargar" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>El video de cada ejercicio, mi nota y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion-2.webp" data-desde="F4" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
   <p class="try"><a class="btn" id="try" href="app/">Probá la app</a></p>
   <p class="note">Una semana de ejemplo: abrí una sesión, cargá tus series y mirá cómo queda. No hace falta crear una cuenta y no se guarda nada.</p>
 </div></section>
@@ -614,16 +614,16 @@ b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.prev
 document.getElementById('seguir').addEventListener('click',()=>abrir(quedo));
 document.querySelectorAll('.phones [data-desde]').forEach(i=>i.addEventListener('click',()=>abrir(i.dataset.desde)));
 // el primer teléfono es la app de verdad: se usa sola cuando aparece y deja una serie a medio hacer
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)turno('Probala acá');
+if(matchMedia('(prefers-reduced-motion:reduce)').matches)turno('Probá la app');
 else{
   const sola=document.createElement('iframe');sola.tabIndex=-1;sola.setAttribute('aria-hidden','true');sola.title='';let lista=false,vista=false,arranco=false;
   const medir=()=>{const e=vivo.clientWidth/390;sola.style.transform='scale('+e+')';sola.style.height=vivo.clientHeight/e+'px'};
   const va=()=>{if(lista&&vista&&!arranco){arranco=true;sola.contentWindow.postMessage('prueba-arrancar',location.origin)}};
   new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();medir();sola.src=b.href+'#sola';vivo.querySelector('img').after(sola);new ResizeObserver(medir).observe(vivo)}},{rootMargin:'100% 0px'}).observe(vivo);
-  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();vista=true;va();setTimeout(()=>turno('Probala acá'),9000)}},{threshold:.5}).observe(vivo);
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();vista=true;va();setTimeout(()=>turno('Probá la app'),9000)}},{threshold:.5}).observe(vivo);
   addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==sola.contentWindow)return;
     if(e.data==='prueba-lista'){lista=true;sola.classList.add('on');va()}
-    if(e.data==='prueba-tu-turno'){quedo='A1';turno('Seguí vos')}});
+    if(e.data==='prueba-tu-turno'){quedo='A1';turno('Probá la app')}});
 }
 d.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
