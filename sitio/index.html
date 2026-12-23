@@ -181,7 +181,7 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 .said .in path{stroke-dashoffset:0}.said .in span{opacity:1;transform:none}}
 /* video de fondo, a todo el ancho */
 .climb{position:relative;display:block;width:100vw;margin-left:calc(50% - 50vw);overflow:hidden;color:var(--bone)}
-.climb video{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:20% 100%}
+.climb :is(video,img){position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;object-fit:cover;object-position:20% 100%}
 .climb::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(28,27,25,.62),rgba(28,27,25,.5) 60%,rgba(28,27,25,.3))}
 .climb .said{position:relative;z-index:1;max-width:1240px;min-height:min(56.25vw,100vh);margin:0 auto;padding:clamp(48px,6vw,88px) var(--g)}
 .said h3{color:var(--ice)}.said svg{stroke:var(--ice)}.said path{opacity:calc(.95 - var(--k)*.15)}
@@ -201,7 +201,8 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 @media(max-width:999px){.steps article{width:min(100%,40rem)}.steps h3{font-size:min(12vw,8vh,84px)}.steps .num{font-size:min(17vh,34vw)}.steps p:last-child{font-size:clamp(17px,2.4vw,21px);line-height:1.45;max-width:31em}}
 @media(max-width:720px){.steps .mono{font-size:13.5px!important}.steps h3{margin:8px 0 12px}.method h2{top:80px}}
 @media(max-height:640px){.steps h3{margin:6px 0 8px}.steps p:last-child{font-size:16px;line-height:1.4}.steps .mono{font-size:12.5px!important}}
-@media(pointer:coarse){.method{height:482vh}}   /* cinco etapas de 90vh, ver script */
+
+.method{height:482vh}   /* cinco etapas de 90vh, ver script */
 /* planes en recuadros: Personalizado lleno y más grande */
 .plans{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}
 .plans article{padding:clamp(22px,2.4vw,34px);border:1px solid #A9A396;background:var(--bg)}
@@ -311,7 +312,6 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 <script>
 {
 const $=i=>document.getElementById(i),cv=$('map'),g=cv.getContext('2d');
-const touch=matchMedia('(pointer:coarse)').matches;
 const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
 const cl=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),ease=t=>t*t*(3-2*t),mix=(a,b,t)=>a+(b-a)*t;
 let W=0,H=0,VH=0,D=1,dirty=true,last=0,y=scrollY,mx=0,my=0,px=0,py=0,pow=0,S={};
@@ -319,8 +319,8 @@ let W=0,H=0,VH=0,D=1,dirty=true,last=0,y=scrollY,mx=0,my=0,px=0,py=0,pow=0,S={};
 // Se reproducen directo, detrás del lienzo: copiarlos cuadro por cuadro al lienzo los traba.
 const tall=innerWidth<innerHeight;
 function film(name){
-  const v=document.createElement('video');v.muted=v.loop=v.playsInline=true;v.className='film';v.poster='vid/'+name+'.jpg';v.setAttribute('aria-hidden','true');cv.before(v);
-  return{v,name,load(){if(!calm&&!v.src)v.src='vid/'+name+'.mp4'},show(o){v.style.visibility=o>0?'visible':'hidden';v.style.opacity=o}};
+  const v=document.createElement('video');v.muted=v.defaultMuted=v.loop=v.playsInline=true;v.className='film';v.poster='vid/'+name+'.jpg';v.setAttribute('aria-hidden','true');cv.before(v);
+  return{v,name,load(){if(!calm&&!v.src)v.src='vid/'+name+'.mp4'},show(o){for(const e of[v,v.gif])if(e){e.style.visibility=o>0?'visible':'hidden';e.style.opacity=o}}};
 }
 const flight=film(tall?'ladera-m':'ladera-d'),climb=film(tall?'portada-m-2':'portada-d-2');   // la portada va encima
 // carga: baja la portada entera y recién ahí muestra la página. Si en 10 s no llegó, abre igual y el video sigue solo.
@@ -338,10 +338,10 @@ if(document.documentElement.classList.contains('carga')){
     const total=+r.headers.get('content-length')||5e6,rd=r.body.getReader(),parts=[];let n=0;
     for(;;){const{done:fin,value}=await rd.read();if(fin)break;parts.push(value);n+=value.length;real=Math.min(.97,n/total)}
     url=URL.createObjectURL(new Blob(parts,{type:'video/mp4'}));climb.v.src=url;climb.v.preload='auto';climb.v.load();
-    await new Promise(ok=>{if(climb.v.readyState>2)ok();climb.v.addEventListener('canplay',ok,{once:true});setTimeout(ok,1500)});
+    run(climb.v,true);await new Promise(ok=>{climb.v.addEventListener('playing',ok,{once:true});setTimeout(ok,1500)});
   })().catch(()=>{}).finally(()=>{clearTimeout(limit);real=1;ended=true});
   const open=()=>{
-    listo=true;dirty=true;if(url)climb.v.play().catch(()=>{});else climb.load();
+    listo=true;dirty=true;if(!url)climb.load();else if(climb.v.currentTime>.3)climb.v.currentTime=0;
     L.classList.add('fuera');root.classList.remove('carga');setTimeout(()=>L.remove(),800);
   };
   const paint=n=>{
@@ -360,7 +360,15 @@ if(document.documentElement.classList.contains('carga')){
 }else $('loader').remove();
 // video junto a las frases de los atletas: el mismo en computadora y celular
 {const v=$('climb'),n='terreno';v.className='band';v.poster='vid/'+n+'.jpg';v.src='vid/'+n+'.mp4'}
-const run=(v,on)=>{if(calm||!v.src&&!v.currentSrc)return;if(on&&v.paused)v.play().catch(()=>{});else if(!on&&!v.paused)v.pause()};
+const run=(v,on)=>{if(calm||v.freno||!v.src&&!v.currentSrc)return;if(on&&v.paused)v.play().catch(e=>{if(e.name==='NotAllowedError')gif(v)});else if(!on&&!v.paused)v.pause()};
+// Safari frena los videos con el modo de bajo consumo, aunque no tengan sonido. Ahí el mismo archivo va como imagen
+// animada, que Safari sí reproduce sola. Donde no se pueda queda el primer cuadro, y arranca con el primer toque.
+function gif(v){
+  v.freno=true;if(v.gif)return;
+  const i=v.gif=new Image();i.className=v.className;i.alt='';i.setAttribute('aria-hidden','true');i.style.cssText=v.style.cssText;
+  i.onload=()=>{if(v.paused)v.after(i)};v.addEventListener('playing',()=>{i.remove();v.gif=null},{once:true});i.src=v.poster.replace('.jpg','.mp4');
+}
+for(const n of['click','touchend','keydown'])addEventListener(n,()=>document.querySelectorAll('video').forEach(v=>{if(v.freno){v.freno=false;const b=v.getBoundingClientRect();if(v.className==='band'&&b.bottom>0&&b.top<VH)run(v,true)}}),{passive:true,capture:true});
 const seen=new IntersectionObserver(es=>es.forEach(e=>run(e.target,e.isIntersecting)));document.querySelectorAll('video.band').forEach(v=>seen.observe(v));
 const peak=film(tall?'cierre-m':'cierre-d');
 const links=[...document.querySelectorAll('#nav a')],arts=[...$('steps').children],ids=links.map(a=>a.hash.slice(1));
@@ -426,7 +434,7 @@ function draw(t){
   const x0=small?W*.62:W*.76,y0=small?H*.3:H*.42,hr=(small?Math.min(W*.6,H*.36):Math.min(W*.34,H*.6))*.45;
   const hx=mix(mix(x0,W/2,k),ax,c),hy=mix(mix(y0,H/2,k),ay,c),fo=cl((p-.16)/.17)*cl((.78-p)/.33);
   // --- método: u recorre las etapas 0..4
-  const M=S.metodo,mr=M.h-VH,mp=cl((y-M.top)/mr),raw=touch?cl((y-M.top)/(H*.9),0,4.999):cl((mp-.03)/.9)*4.999,st=Math.floor(raw),fr=raw-st;
+  const M=S.metodo,mr=M.h-VH,raw=cl((y-M.top)/(H*.9),0,4.999),st=Math.floor(raw),fr=raw-st;
   const u=Math.min(4,st+ease(cl((fr-.55)/.45))),near=Math.round(u);
   const ra=cl((y-M.top+VH*.42)/(VH*.3))*(1-cl((y-M.top-mr)/(VH*.5)));
   const pos=spot(u),kx=flat?W*.12/330:small?Math.min(1.1,W*.3/330):W*.22/370,ky=small&&!flat?H*.2/330:H*.4/330;   // ancho y alto de cada tramo
@@ -438,7 +446,7 @@ function draw(t){
   g.setTransform(D,0,0,D,0,0);g.imageSmoothingQuality='high';g.clearRect(0,0,W,H);
   const cover=fo===1;
   const inM=p>.4&&y<M.top+M.h;                                            // el vuelo acompaña las cinco etapas
-  if(listo)climb.load();if(y>10)flight.load();run(climb.v,listo&&p<1);run(flight.v,inM);if(y>C.top-VH*2.5)peak.load();run(peak.v,C.top-y<H+120);
+  if(listo)climb.load();if(y>10)flight.load();if(listo)run(climb.v,p<1);run(flight.v,inM);if(y>C.top-VH*2.5)peak.load();run(peak.v,C.top-y<H+120);
   climb.show(p<.4?1:p<1?fo:0);flight.show(inM&&!cover?1:0);peak.show(C.top-y<H+120?1:0);
   if(!cover){
     const dim=a=>{g.fillStyle='rgba(28,27,25,'+a+')';g.fillRect(0,0,W,H)};
@@ -518,9 +526,9 @@ $('nav').addEventListener('click',()=>set(false));
 addEventListener('keydown',e=>{if(e.key==='Escape')set(false)});
 document.addEventListener('pointerdown',e=>{if(!rail.contains(e.target))set(false)});
 measure();requestAnimationFrame(loop);
-// táctil: de la portada al final de Cómo trabajo, cada deslizada avanza una sola parada, por más fuerte que sea.
-// No usa scroll-snap: en iPhone corta el impulso en toda la página y con deslizadas suaves vuelve atrás.
-if(touch){
+// de la portada al final de Cómo trabajo, cada deslizada, giro de rueda o tecla avanza una sola parada, por más fuerte
+// que sea. No usa scroll-snap: en iPhone corta el impulso en toda la página y con deslizadas suaves vuelve atrás.
+{
   let g=null,moving=false,timer;
   const stops=()=>[0,...arts.map((e,i)=>S.metodo.top+(i+.2)*.9*H),S.filosofia.top];
   const jump=v=>scrollTo({top:v,behavior:'instant'});
@@ -530,10 +538,11 @@ if(touch){
     const step=n=>{const k=cl((n-t0)/ms);jump(mix(from,to,1-(1-k)**3));if(k<1)requestAnimationFrame(step);else moving=false};
     requestAnimationFrame(step);
   };
+  const around=v=>{const P=stops();return{lo:Math.max(0,...P.filter(a=>a<v-2)),hi:Math.min(S.filosofia.top,...P.filter(a=>a>v+2))}};
   const start=e=>{
     const t=e.touches[0],s=scrollY;g=null;
     if(e.touches.length>1||s>S.filosofia.top+1||(window.visualViewport?.scale||1)>1.01)return;
-    const P=stops();g={lock:moving,x:t.clientX,y:t.clientY,s,d:0,lo:Math.max(0,...P.filter(v=>v<s-2)),hi:Math.min(S.filosofia.top,...P.filter(v=>v>s+2))};
+    g={lock:moving,x:t.clientX,y:t.clientY,s,d:0,...around(s)};
   };
   const move=e=>{
     if(!g)return;
@@ -546,10 +555,31 @@ if(touch){
     if(g.on){g.d=dy;jump(cl(g.s-dy,g.lo,g.hi))}
   };
   const end=()=>{if(g&&g.on)go(Math.abs(g.d)<36?near(g.s):g.d<0?g.hi:g.lo);g=null};
+  // rueda y trackpad: un gesto, una parada. La inercia del trackpad manda eventos cada vez más chicos por más de un
+  // segundo: se ignoran hasta que haya una pausa, cambie el sentido o vuelvan a crecer (otro gesto).
+  let last=0,low=0,dir=0,at=0,held=false;
+  const wheel=e=>{
+    if(e.ctrlKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return;
+    const a=Math.abs(e.deltaY)*(e.deltaMode===1?30:1),d=Math.sign(e.deltaY),now=e.timeStamp,F=S.filosofia.top,s=scrollY;
+    const fresh=now-last>150||d!==dir||a>low*1.8+12||now-at>1100&&a>=60;
+    last=now;
+    if(moving){low=a;e.preventDefault();return}
+    if(s>F+1||s>=F-1&&d>0||s<=0&&d<0){if(held&&!fresh){low=Math.min(low,a);e.preventDefault()}else held=false;return}
+    e.preventDefault();
+    if(!fresh&&held){low=Math.min(low,a);return}
+    dir=d;low=a;at=now;held=true;go(around(s)[d>0?'hi':'lo']);
+  };
   for(const id of['inicio','metodo','filosofia']){
     const el=$(id);el.addEventListener('touchstart',start,{passive:true});el.addEventListener('touchmove',move,{passive:false});
+    el.addEventListener('wheel',wheel,{passive:false});
     el.addEventListener('touchend',end);el.addEventListener('touchcancel',end);
   }
+  addEventListener('keydown',e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.target.closest('button,summary,input,.phones')||e.key===' '&&e.target.closest('a'))return;
+    const d={ArrowDown:1,PageDown:1,ArrowUp:-1,PageUp:-1,' ':e.shiftKey?-1:1}[e.key],s=scrollY,F=S.filosofia.top;
+    if(!d||document.documentElement.classList.contains('carga')||s>F+1||s>=F-1&&d>0)return;
+    e.preventDefault();if(!moving)go(around(s)[d>0?'hi':'lo']);
+  });
   // si se llega desde abajo con impulso, o con el menú, se acomoda en la parada más cercana
   let down=false;
   const settle=()=>{if(down||moving||scrollY>S.filosofia.top-2)return;const to=near(scrollY);if(Math.abs(to-scrollY)>3)go(to)};
