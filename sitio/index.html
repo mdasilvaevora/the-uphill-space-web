@@ -591,8 +591,12 @@ measure();requestAnimationFrame(loop);
     e.preventDefault();if(!moving)go(around(s)[d>0?'hi':'lo']);
   });
   // si se llega desde abajo con impulso, o con el menú, se acomoda en la parada más cercana
-  let down=false;
-  const settle=()=>{if(down||moving||scrollY>S.filosofia.top-2)return;const to=near(scrollY);if(Math.abs(to-scrollY)>3)go(to)};
+  // un enlace que va más abajo pasa de largo: si el viaje se traba un momento, no hay que frenarlo acá
+  let down=false,enlace=location.hash;
+  addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a)enlace=a.hash});
+  for(const n of['touchstart','wheel','keydown'])addEventListener(n,()=>enlace='',{passive:true,capture:true});
+  const lejos=()=>{const el=enlace.length>1&&$(enlace.slice(1));return el&&el.getBoundingClientRect().top+scrollY>S.filosofia.top+2};
+  const settle=()=>{if(down||moving||lejos()||scrollY>S.filosofia.top-2)return;const to=near(scrollY);if(Math.abs(to-scrollY)>3)go(to)};
   const wait=()=>{clearTimeout(timer);timer=setTimeout(settle,160)};
   addEventListener('scroll',wait,{passive:true});
   addEventListener('touchstart',()=>down=true,{passive:true});
