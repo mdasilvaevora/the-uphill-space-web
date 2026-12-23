@@ -34,6 +34,13 @@ body{background:var(--surface-page)}
 .video i{position:absolute;inset:0;margin:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(36,36,34,.7);color:#fff;font-style:normal}
 .filas{display:flex;flex-direction:column;gap:8px}
 .chico{font-size:13px;color:var(--text-secondary)}
+.dedo{position:fixed;left:-20px;top:-20px;z-index:50;width:40px;height:40px;opacity:0;pointer-events:none;transform:translate(300px,860px);transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .3s}
+.dedo::before,.dedo::after{content:"";position:absolute;inset:0;border-radius:50%}
+.dedo::before{background:rgba(31,79,134,.38);border:2px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.35);transition:transform .16s}
+.dedo.toca::before{transform:scale(.72);background:rgba(31,79,134,.7)}
+.dedo.espera::before{animation:apoya 1.5s infinite}.dedo.espera::after{border:3px solid #1F4F86;animation:onda 1.5s infinite}
+@keyframes apoya{0%,55%,100%{transform:none}25%{transform:scale(.76)}}
+@keyframes onda{0%,22%{transform:scale(.7);opacity:0}30%{opacity:.9}100%{transform:scale(1.9);opacity:0}}
 </style>
 </head>
 <body>

@@ -146,6 +146,16 @@
     if (s) inicial[fechaDe(i)] = { nombre: s.nombre, bloques: armar(s, hecha), completada: hecha };
   }
 
+  // Con #A1 en la dirección, la prueba abre la sesión de hoy con todo hecho hasta la serie 1 del ejercicio A.
+  // Así sigue donde quedó el teléfono de la página.
+  const desde = /^#([A-Z])(\d+)$/.exec(location.hash);
+  if (desde) {
+    const n = desde[1].charCodeAt(0) - 64, k = Number(desde[2]);
+    for (const e of inicial[HOY].bloques.flatMap((b) => b.ejercicios)) {
+      e.series.forEach((x, i) => { if (e.n < n || (e.n === n && i < k)) Object.assign(x, { estado: 'ok', rpe: tope(e.rpe) }); });
+    }
+  }
+
   const lista = (sesion) => sesion.bloques.flatMap((b) => b.ejercicios);
   const contar = (ejs) => {
     const series = ejs.flatMap((e) => e.series);
@@ -231,7 +241,7 @@
   function App() {
     const [sesiones, setSesiones] = useState(inicial);
     const [dia, setDia] = useState(HOY);
-    const [abierta, setAbierta] = useState(false);
+    const [abierta, setAbierta] = useState(!!desde);
     const [aviso, setAviso] = useState('');
     const cerrarAviso = useRef(() => setAviso('')).current;
     const cambiar = (parche) => setSesiones((t) => ({ ...t, [dia]: { ...t[dia], ...parche } }));
@@ -241,6 +251,10 @@
       if (completada) setAbierta(false);
       setAviso(completada ? 'Sesión completada' : 'Sesión reabierta');
     };
+    useEffect(() => {
+      const filas = desde && document.querySelectorAll('.filas')[desde[1].charCodeAt(0) - 65];
+      if (filas && desde[1] !== 'A') document.querySelector('.scroll').scrollTop = filas.parentElement.offsetTop - document.querySelector('.scroll').offsetTop - 12;
+    }, []);
     // Escape cierra la prueba cuando está dentro del sitio.
     useEffect(() => {
       const tecla = (e) => e.key === 'Escape' && parent !== window && parent.postMessage('cerrar-prueba', location.origin);
@@ -254,4 +268,41 @@
   }
 
   ReactDOM.createRoot(document.getElementById('app')).render(h(App));
+
+  // Muestra sola, para el teléfono de la página (#sola): un dedo abre la sesión, tilda una serie y deja la segunda
+  // esperando. Empieza cuando la página avisa que el teléfono está a la vista.
+  if (location.hash === '#sola' && parent !== window) {
+    const espera = (ms) => new Promise((ok) => setTimeout(ok, ms));
+    const avisar = (que) => parent.postMessage(que, location.origin);
+    const dedo = document.createElement('div');
+    dedo.className = 'dedo';
+    const ir = async (el) => {
+      const r = el.getBoundingClientRect();
+      dedo.style.transform = `translate(${r.left + r.width / 2}px,${r.top + r.height / 2}px)`;
+      dedo.style.opacity = 1;
+      await espera(950);
+    };
+    const tocar = async (el) => {
+      await ir(el);
+      dedo.classList.add('toca');
+      await espera(180);
+      el.click();
+      await espera(220);
+      dedo.classList.remove('toca');
+    };
+    const serie = (n) => document.querySelector(`[aria-label="Confirmar serie ${n}"]`);
+    const muestra = async () => {
+      document.body.append(dedo);
+      await espera(500);
+      await tocar([...document.querySelectorAll('button')].find((b) => b.textContent.trim() === 'empezar'));
+      await espera(900);
+      await tocar(serie(1));
+      await espera(700);
+      await ir(serie(2));
+      dedo.classList.add('espera');
+      avisar('prueba-tu-turno');
+    };
+    addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'prueba-arrancar') muestra(); }, { once: true });
+    requestAnimationFrame(() => setTimeout(() => avisar('prueba-lista'), 100));
+  }
 })();
