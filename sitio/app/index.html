@@ -34,6 +34,8 @@ body{background:var(--surface-page)}
 .video i{position:absolute;inset:0;margin:auto;width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:rgba(36,36,34,.7);color:#fff;font-style:normal}
 .filas{display:flex;flex-direction:column;gap:8px}
 .chico{font-size:13px;color:var(--text-secondary)}
+/* la etiqueta de Netlify ya está en la página: que no se repita adentro de cada teléfono */
+.sola #nl-badge-frame{display:none!important}
 .dedo{position:fixed;left:-20px;top:-20px;z-index:50;width:40px;height:40px;opacity:0;pointer-events:none;transform:translate(300px,860px);transition:transform .9s cubic-bezier(.4,0,.2,1),opacity .3s}
 .dedo::before,.dedo::after{content:"";position:absolute;inset:0;border-radius:50%}
 .dedo::before{background:rgba(31,79,134,.38);border:2px solid #fff;box-shadow:0 2px 12px rgba(0,0,0,.35);transition:transform .16s}

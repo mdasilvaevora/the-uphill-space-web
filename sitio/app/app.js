@@ -342,7 +342,14 @@
       await muestras[letra || 'hoy']();
       avisar('muestra-lista');
     };
-    addEventListener('message', (e) => { if (e.origin === location.origin && e.data === 'muestra-arrancar') correr(); }, { once: true });
+    // sin { once: true }: la etiqueta de Netlify también manda mensajes acá y gastaba el único
+    let arranco = false;
+    addEventListener('message', (e) => {
+      if (arranco || e.origin !== location.origin || e.data !== 'muestra-arrancar') return;
+      arranco = true;
+      correr();
+    });
+    document.documentElement.classList.add('sola');
     requestAnimationFrame(() => setTimeout(() => avisar('muestra-cargada'), 100));
   }
 })();
