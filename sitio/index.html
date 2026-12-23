@@ -216,18 +216,16 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 /* pantallas de la app en celular: la explicación va arriba, para leerla sin pasar todo el teléfono */
 @media(max-width:720px){.phones figure{display:flex;flex-direction:column}.phones figcaption{order:-1;min-height:7em;margin-bottom:16px}.phones h3{margin-top:0}}
 /* prueba de la app */
-.phones [data-desde]{cursor:pointer}
-.vivo{position:relative;box-sizing:content-box;overflow:hidden;aspect-ratio:780/1600;border:3px solid var(--rock);border-radius:26px;background:#FBFBFA;isolation:isolate}
+.vivo{position:relative;box-sizing:content-box;overflow:hidden;overflow:clip;aspect-ratio:780/1600;border:3px solid var(--rock);border-radius:26px;background:#FBFBFA;isolation:isolate}
 .phones .vivo img{height:100%;border:0;border-radius:0;object-fit:cover;object-position:top}
 .vivo iframe{position:absolute;left:0;top:0;width:390px;border:0;transform-origin:0 0;pointer-events:none;opacity:0;transition:opacity .3s}.vivo iframe.on{opacity:1}
-.vivo button{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;width:100%;padding:0 0 9%;border:0;background:none;cursor:pointer;font:500 18px var(--body);color:#fff}
-.vivo button:focus-visible{outline-offset:-6px}
-.vivo span{display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--blue);box-shadow:0 6px 24px rgba(20,19,17,.35);opacity:0;transform:translateY(16px);transition:opacity .4s,transform .5s cubic-bezier(.2,1.4,.4,1)}
-.vivo.turno span{opacity:1;transform:none;animation:late 1.5s .6s infinite}
+.probar{position:absolute;inset:0;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9%;font:500 18px var(--body);color:#fff;text-decoration:none;-webkit-tap-highlight-color:transparent}
+.probar:focus-visible{outline-offset:-6px}
+/* pegado al borde de abajo: se ve aunque el teléfono entre a medias */
+.probar span{position:sticky;bottom:28px;display:flex;align-items:center;min-height:52px;padding:0 26px;border-radius:26px;background:var(--blue);box-shadow:0 6px 24px rgba(20,19,17,.35);transition:transform .2s,translate .25s ease-out}.probar:hover span{transform:scale(1.05)}
+@media(prefers-reduced-motion:no-preference){.probar span{animation:late 1.8s infinite}}
 @keyframes late{0%{box-shadow:0 6px 24px rgba(20,19,17,.35),0 0 0 0 rgba(31,79,134,.55)}70%,100%{box-shadow:0 6px 24px rgba(20,19,17,.35),0 0 0 18px rgba(31,79,134,0)}}
-@media(prefers-reduced-motion:reduce){.vivo.turno span{animation:none;transition:none}}
 @media(prefers-reduced-motion:no-preference){.demo[open]{animation:abre .35s cubic-bezier(.2,.8,.3,1)}@keyframes abre{from{opacity:0;transform:scale(.86)}}}
-.try{margin-top:clamp(32px,4vw,52px)}.try .btn{min-height:52px;padding:0 24px;background:var(--blue)!important;color:#fff!important;text-decoration:none}.try+.note{margin-top:16px;max-width:36em}
 .demo{position:fixed;inset:0;width:min(402px,100vw);height:min(866px,96dvh);max-width:none;max-height:none;margin:auto;padding:0;border:0;background:none;overflow:visible}
 .demo[open]{display:flex;flex-direction:column;gap:10px}.demo::backdrop{background:rgba(28,27,25,.82)}
 .demo button{align-self:flex-end;min-height:44px;padding:0 12px;border:0;background:none;color:#fff;font:500 16px var(--body);cursor:pointer}
@@ -287,8 +285,7 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 
 <section class="light" id="app"><div class="wrap">
   <h2>Todo queda en la app</h2>
-  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><div class="vivo" id="vivo"><img src="img/app-hoy-2.webp" alt="Pantalla de la app con la semana y la sesión del día: nueve ejercicios, entre ellos saltos a una pierna, clean &amp; jerk, zancadas con barra y dominadas con lastre" loading="lazy" width="780" height="1600"><button type="button" id="seguir" aria-label="Probar la app"><span>Probá la app</span></button></div><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><img src="img/app-sesion-2.webp" data-desde="E3" alt="Pantalla de una sesión con el video del ejercicio, la nota del coach y las series de clean &amp; jerk a medio cargar" loading="lazy" width="780" height="1600"><figcaption><h3>Tu sesión</h3><p>El video de cada ejercicio, mi nota y tus cargas serie por serie.</p></figcaption></figure><figure><img src="img/app-devolucion-2.webp" data-desde="F4" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
-  <p class="try"><a class="btn" id="try" href="app/">Probá la app</a></p>
+  <div class="phones" tabindex="0" role="group" aria-label="Pantallas de The Uphill Space App"><figure><div class="vivo" data-sola="hoy" data-despues="A1"><img src="img/app-hoy-2.webp" alt="Pantalla de la app con la semana y la sesión del día: nueve ejercicios, entre ellos saltos a una pierna, clean &amp; jerk, zancadas con barra y dominadas con lastre" loading="lazy" width="780" height="1600"><a class="probar" href="app/"><span>Probá la app</span></a></div><figcaption><h3>Tu semana</h3><p>Abrís la app y está la sesión del día, con cada ejercicio.</p></figcaption></figure><figure><div class="vivo" data-sola="E3" data-despues="E4"><img src="img/app-sesion-2.webp" alt="Pantalla de una sesión con el video del ejercicio, la nota del coach y las series de clean &amp; jerk a medio cargar" loading="lazy" width="780" height="1600"><a class="probar" href="app/#E3"><span>Probá la app</span></a></div><figcaption><h3>Tu sesión</h3><p>El video de cada ejercicio, mi nota y tus cargas serie por serie.</p></figcaption></figure><figure><div class="vivo" data-sola="F3" data-despues="F4"><img src="img/app-devolucion-2.webp" alt="Pantalla de un ejercicio completado, con su video, el mensaje del atleta y el comentario del coach" loading="lazy" width="780" height="1600"><a class="probar" href="app/#F3"><span>Probá la app</span></a></div><figcaption><h3>Mi devolución</h3><p>En Personalizado me escribís cómo te fue y te contesto ahí mismo, en la sesión o en el ejercicio.</p></figcaption></figure></div>
   <p class="note">Una semana de ejemplo: abrí una sesión, cargá tus series y mirá cómo queda. No hace falta crear una cuenta y no se guarda nada.</p>
 </div></section>
 
@@ -604,26 +601,40 @@ measure();requestAnimationFrame(loop);
 }
 
 /* prueba de la app: se carga recién al abrirla */
-(()=>{const d=document.getElementById('demo'),f=d.querySelector('iframe'),b=document.getElementById('try');
-if(!d.showModal)return;
-// si ya la abrió, sigue donde la dejó; si no, arranca en la serie que muestra el teléfono que tocó
-const abrir=desde=>{if(!f.src)f.src=b.href+(desde?'#'+desde:'');d.showModal();document.documentElement.style.overflow='hidden'};
-const vivo=document.getElementById('vivo'),turno=t=>{if(vivo.classList.contains('turno'))return;vivo.querySelector('span').textContent=t;vivo.classList.add('turno')};
-let quedo='';
-b.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();abrir(quedo)});
-document.getElementById('seguir').addEventListener('click',()=>abrir(quedo));
-document.querySelectorAll('.phones [data-desde]').forEach(i=>i.addEventListener('click',()=>abrir(i.dataset.desde)));
-// el primer teléfono es la app de verdad: se usa sola cuando aparece y deja una serie a medio hacer
-if(matchMedia('(prefers-reduced-motion:reduce)').matches)turno('Probá la app');
-else{
-  const sola=document.createElement('iframe');sola.tabIndex=-1;sola.setAttribute('aria-hidden','true');sola.title='';let lista=false,vista=false,arranco=false;
-  const medir=()=>{const e=vivo.clientWidth/390;sola.style.transform='scale('+e+')';sola.style.height=vivo.clientHeight/e+'px'};
-  const va=()=>{if(lista&&vista&&!arranco){arranco=true;sola.contentWindow.postMessage('prueba-arrancar',location.origin)}};
-  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();medir();sola.src=b.href+'#sola';vivo.querySelector('img').after(sola);new ResizeObserver(medir).observe(vivo)}},{rootMargin:'100% 0px'}).observe(vivo);
-  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();vista=true;va();setTimeout(()=>turno('Probá la app'),9000)}},{threshold:.5}).observe(vivo);
+(()=>{const d=document.getElementById('demo');if(!d.showModal)return;
+let f=d.querySelector('iframe'),cual;
+const vivos=[...document.querySelectorAll('.vivo')],quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// cada teléfono abre la prueba en lo que muestra; si es el mismo de antes, sigue donde la dejó.
+// El iframe se cambia entero para que el botón "atrás" del navegador no pase por adentro de la prueba.
+const abrir=(v,href)=>{
+  if(cual!==v){cual=v;const n=f.cloneNode();n.src=href;f.replaceWith(n);f=n}
+  d.showModal();document.documentElement.style.overflow='hidden';
+};
+// en el celu los teléfonos van en una fila que se desliza y ahí sticky no funciona: el cartel sube con este cálculo
+const subir=()=>{
+  const r=vivos[0].getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;
+  const falta=innerWidth>720?0:Math.max(0,Math.min(r.height-r.width*.09-90,r.bottom-r.width*.09+20-innerHeight));
+  for(const v of vivos)v.querySelector('.probar span').style.translate='0 '+-Math.round(falta)+'px';
+};
+addEventListener('scroll',subir,{passive:true});addEventListener('resize',subir);subir();
+let previo=Promise.resolve();
+for(const v of vivos){
+  const link=v.querySelector('a');
+  link.addEventListener('click',e=>{if(e.metaKey||e.ctrlKey||e.shiftKey)return;e.preventDefault();abrir(v,link.href)});
+  if(quieto)continue;
+  // la app de verdad, achicada, corriendo una muestra cuando el teléfono se ve
+  const sola=document.createElement('iframe');sola.tabIndex=-1;sola.setAttribute('aria-hidden','true');
+  let cargada=false,vista=false,arranco=false,termino;const antes=previo;previo=new Promise(ok=>termino=ok);
+  const medir=()=>{const e=v.clientWidth/390;sola.style.transform='scale('+e+')';sola.style.height=v.clientHeight/e+'px'};
+  const correr=()=>{sola.contentWindow.postMessage('muestra-arrancar',location.origin);setTimeout(termino,9000)};
+  const va=()=>{if(!cargada||!vista||arranco)return;arranco=true;
+    // en la compu se ven los tres juntos: van de a uno, de izquierda a derecha
+    if(innerWidth>720)antes.then(correr);else correr()};
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();medir();sola.src='app/#sola-'+v.dataset.sola;v.querySelector('img').after(sola);new ResizeObserver(medir).observe(v)}},{rootMargin:'100% 100%'}).observe(v);
+  new IntersectionObserver((es,o)=>{if(es.some(e=>e.isIntersecting)){o.disconnect();vista=true;va()}},{threshold:.5}).observe(v);
   addEventListener('message',e=>{if(e.origin!==location.origin||e.source!==sola.contentWindow)return;
-    if(e.data==='prueba-lista'){lista=true;sola.classList.add('on');va()}
-    if(e.data==='prueba-tu-turno'){quedo='A1';turno('Probá la app')}});
+    if(e.data==='muestra-cargada'){cargada=true;sola.classList.add('on');va()}
+    if(e.data==='muestra-lista'){link.href='app/#'+v.dataset.despues;termino()}});
 }
 d.addEventListener('close',()=>{document.documentElement.style.overflow=''});
 d.addEventListener('click',e=>{if(e.target===d)d.close()});
