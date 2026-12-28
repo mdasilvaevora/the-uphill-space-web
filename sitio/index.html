@@ -75,7 +75,8 @@ dt{font-size:14px;opacity:.8}
 @media(max-width:1179px){.me{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}dl.cv{margin-top:20px}dl.cv div{padding:7px 0!important}.me p{font-size:16px}dl.cv dd{font-size:15px}dl.cv dt{font-size:13px}.me h2{font-size:34px}}
 @media(max-width:920px){.me{grid-template-columns:minmax(0,1fr)!important}.me img{max-width:600px}}
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:clamp(28px,4vw,52px);margin-top:clamp(40px,5vw,72px)}.climb{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,72px);align-items:center}.climb video{display:block;width:100%;aspect-ratio:9/16;object-fit:cover}.climb .wide{aspect-ratio:16/9}.climb .res{font-size:clamp(22px,2.7vw,38px);line-height:1.3}
-.bw{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,.8fr);align-items:start;gap:16px}.bw img,.bw video{display:block;width:100%;height:auto;object-fit:cover}.bw img{aspect-ratio:1500/893}.bw video{aspect-ratio:4/5}.duo .res{margin:0}
+.bw{display:grid;grid-template-columns:minmax(0,1.68fr) minmax(0,.8fr);align-items:start;gap:16px}.bw img,.bw video{display:block;width:100%;height:auto;object-fit:cover}.bw img{aspect-ratio:1500/893}/* si Safari frena el video, la imagen que lo reemplaza va en su mismo lugar, encima */
+.bw video,.bw video+img{grid-area:1/2;aspect-ratio:4/5}.duo .res{margin:0}
 .film{position:fixed;inset:0;z-index:-1;width:100%;height:100vh;height:100lvh;object-fit:cover;pointer-events:none;visibility:hidden}
 video::-webkit-media-controls-start-playback-button{display:none!important}
 .gym video{display:block;width:100%;height:min(92vh,56.25vw);object-fit:cover}
@@ -115,7 +116,7 @@ details p{max-width:42em;padding-bottom:22px}
   .bar nav a{font-size:18px;min-height:52px}
 }
 @media(max-width:720px){
-  .plans,.me,.tri,.bw,.climb{grid-template-columns:minmax(0,1fr)}.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g)}.phones figure{flex:0 0 min(78%,320px);scroll-snap-align:start}.bw video{height:auto;aspect-ratio:1}.gym img{height:75vw}.gym video{height:56.25vw}
+  .plans,.me,.tri,.bw,.climb{grid-template-columns:minmax(0,1fr)}.phones{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--g)*-1);padding-inline:var(--g);scroll-padding-inline:var(--g)}.phones figure{flex:0 0 min(78%,320px);scroll-snap-align:start}.bw video,.bw video+img{grid-area:2/1;height:auto;aspect-ratio:1}.gym img{height:75vw}.gym video{height:56.25vw}
   .steps article{bottom:32px}.ex{font-size:14px;padding:12px 14px;margin-top:14px}
   .method h2{top:84px;font-size:22px}
   .contact .in{top:auto;bottom:76px;transform:none}
