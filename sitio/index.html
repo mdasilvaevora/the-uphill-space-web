@@ -66,13 +66,10 @@ section{position:relative;padding-inline:var(--g)}
 .plans article{display:flex;flex-direction:column;background:var(--bone);padding:clamp(20px,2.6vw,34px)}
 .plans .main{background:var(--blue);color:#fff}
 .plans h3{font-size:clamp(23px,2.5vw,34px)}
-.price{font:900 clamp(38px,4.4vw,60px)/1 Archivo,sans-serif;margin:18px 0 14px}
-.price small{display:block;margin-top:10px;font:500 16px var(--mono)}
 .plans dl{margin:20px 0 26px;flex:1}
 .plans dl div{border-top:1px solid currentColor;padding:10px 0}
 dt{font-size:14px;opacity:.8}
 .main .btn{background:#fff}.plans article:not(.main) .btn{background:var(--ink);color:#fff}
-.pay{max-width:44em;margin-top:22px;font-size:16px}
 .me{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,5vw,72px);align-items:start}
 .me>div{display:flex;flex-direction:column;align-self:stretch}dl.cv{margin-top:32px;flex:1;display:flex;flex-direction:column}dl.cv div{flex:1 0 auto;display:flex;flex-direction:column;justify-content:center}.me img{display:block;width:100%;height:auto}.me h2{margin-top:-.13em}
 @media(max-width:1179px){.me{grid-template-columns:repeat(2,minmax(0,1fr));gap:36px}dl.cv{margin-top:20px}dl.cv div{padding:7px 0!important}.me p{font-size:16px}dl.cv dd{font-size:15px}dl.cv dt{font-size:13px}.me h2{font-size:34px}}
@@ -141,7 +138,7 @@ h2,.me h2,.contact h2{font-size:clamp(36px,4.2vw,62px)}
 .bar{background:none;height:64px}.bar.lt{background:var(--bg);color:var(--ink)}
 .bar>i,#alt{display:none}
 /* el logo queda igual que en v3: no tocar .brand */
-.mono,.bar nav a,dt,.steps .mono,.ex small,.price small,.gym figcaption,.contact .mono{font-family:var(--mono)!important;font-size:12.5px!important;font-weight:400;letter-spacing:.09em;text-transform:uppercase}
+.mono,.bar nav a,dt,.steps .mono,.ex small,.gym figcaption,.contact .mono{font-family:var(--mono)!important;font-size:12.5px!important;font-weight:400;letter-spacing:.09em;text-transform:uppercase}
 .contact .mono,.gym figcaption{letter-spacing:.04em;text-transform:none;font-size:14px!important}
 .bar nav a{color:inherit;opacity:.9}.bar nav a:hover{color:inherit;opacity:1}.bar nav a[aria-current]{color:inherit;opacity:1;text-decoration-thickness:1px}
 .method h2{font:400 12.5px var(--mono);letter-spacing:.09em;text-transform:uppercase}
@@ -154,7 +151,7 @@ h2,.me h2,.contact h2{font-size:clamp(36px,4.2vw,62px)}
 .res,.climb .res{font-family:var(--body);font-weight:400;letter-spacing:-.015em;font-size:clamp(22px,2.2vw,32px);line-height:1.35}
 .plans{gap:clamp(40px,8vw,120px)}
 .plans article,.plans .main{background:none;color:inherit;padding:0}
-.price{font:500 clamp(40px,4.2vw,62px)/1 var(--head);letter-spacing:-.03em;margin:12px 0 14px}.price small{margin-top:12px}
+
 .plans dl div,dl.cv div,details,details:last-child,dl.cv div:last-child{border-color:var(--line)}
 dt{opacity:1;color:var(--soft)}summary{font-weight:500}
 .phones img{border-width:3px;border-radius:26px}.note,.gym figcaption{color:var(--soft)}
@@ -163,7 +160,7 @@ dt{opacity:1;color:var(--soft)}summary{font-weight:500}
 .tri h3{margin-bottom:12px}
 /* color: celeste sobre la montaña, azul sobre el fondo claro; solo en los rótulos chicos */
 .steps .mono,.ex small,.method h2,.bar nav a[aria-current],.contact .mono a{color:var(--ice);opacity:1}
-dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-current]{color:var(--blue)}
+dt,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-current]{color:var(--blue)}
 
 .contact p{max-width:30em}
 @media(min-width:921px){.me h2{font-size:clamp(28px,2.75vw,40px);white-space:nowrap;margin-top:-.1em}.me p{font-size:16px;margin-top:14px}dl.cv{margin-top:18px}dl.cv div{padding:7px 0}dl.cv dd{font-size:15.5px;line-height:1.45}}
@@ -207,8 +204,9 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 .plans{grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;align-items:start}
 .plans article{padding:clamp(22px,2.4vw,34px);border:1px solid #A9A396;background:var(--bg)}
 .plans .main{padding:clamp(24px,3.2vw,46px);background:var(--blue);border-color:var(--blue);color:#fff}
-.plans .main h3{font-size:clamp(30px,2.8vw,42px)}.plans .main .price{font-size:clamp(50px,5.6vw,84px)}
-.plans .main dt,.plans .main .price small{color:#C3D8EA}.plans .main dl div{border-color:#ffffff55}
+.solo{max-width:34em;margin-top:22px;font-size:clamp(19px,1.6vw,23px);line-height:1.45}.plans h3{font-size:clamp(30px,2.8vw,42px)}.plans h3+p{margin-top:12px;text-wrap:balance;font-size:clamp(19px,1.6vw,23px);line-height:1.4}
+.plans .main h3{font-size:clamp(38px,4.2vw,62px)}
+.plans .main dt{color:#C3D8EA}.plans .main dl div{border-color:#ffffff55}
 .plans .btn{margin-top:auto}
 .plans .main .btn{align-self:flex-start;min-height:52px;padding:0 24px;background:#fff!important;color:var(--ink)!important;text-decoration:none}
 .plans .main .btn:hover{background:#E4ECF3!important}
@@ -293,8 +291,8 @@ dt,.price small,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-curren
 
 <section class="light" id="planes"><div class="wrap">
   <h2>Dos formas de trabajar</h2>
-  <div class="plans"><article class="main"><h3>Personalizado</h3><p class="price">USD 85 <small>por mes, sin mínimo de meses</small></p><p>Tu plan, y yo siguiéndolo de cerca toda la temporada.</p><dl><div><dt>Planificación</dt><dd>De cero, a medida</dd></div><div><dt>Seguimiento</dt><dd>Todas las semanas</dd></div><div><dt>Ajustes</dt><dd>Todas las semanas, o cuando haga falta</dd></div><div><dt>Video</dt><dd>Me mandás los que quieras</dd></div><div><dt>Contacto</dt><dd>Directo conmigo. Respondo dentro de las 24 horas hábiles</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Personalizado</a></article><article class=""><h3>Autónomo</h3><p class="price">USD 50 <small>pago único por bloque</small></p><p>Un bloque a tu medida. Lo llevás vos.</p><dl><div><dt>Planificación</dt><dd>A medida, con tu ficha de alta</dd></div><div><dt>Duración</dt><dd>De 6 a 8 semanas</dd></div><div><dt>Seguimiento y ajustes</dt><dd>No incluye</dd></div><div><dt>Consultas</dt><dd>Sí, por dudas puntuales</dd></div><div><dt>Acceso a la app</dt><dd>Durante el bloque y 2 semanas más</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Autónomo</a></article></div>
-  <p class="pay">Valores desde enero de 2027. Podés pagar en dólares por Zelle, Wise o PayPal, o en pesos al promedio entre compra y venta del dólar blue del día.</p>
+  <p class="solo">Ninguno de los dos planes es grupal ni una rutina general. Cada uno se arma para una sola persona, con tu deporte, tus objetivos y tu calendario.</p>
+  <div class="plans"><article class="main"><h3>Personalizado</h3><p>Tu plan, y yo siguiéndolo de cerca toda la temporada.</p><dl><div><dt>Planificación</dt><dd>De cero, a medida</dd></div><div><dt>Duración</dt><dd>Mes a mes, sin mínimo</dd></div><div><dt>Seguimiento</dt><dd>Todas las semanas</dd></div><div><dt>Ajustes</dt><dd>Todas las semanas, o cuando haga falta</dd></div><div><dt>Video</dt><dd>Me mandás los que quieras</dd></div><div><dt>Contacto</dt><dd>Directo conmigo. Respondo dentro de las 24 horas hábiles</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Personalizado</a></article><article class=""><h3>Autónomo</h3><p>Un bloque a tu medida. Lo llevás vos.</p><dl><div><dt>Planificación</dt><dd>A medida, con tu ficha de alta</dd></div><div><dt>Duración</dt><dd>Un bloque de 6 a 8 semanas</dd></div><div><dt>Seguimiento y ajustes</dt><dd>No incluye</dd></div><div><dt>Consultas</dt><dd>Sí, por dudas puntuales</dd></div><div><dt>Acceso a la app</dt><dd>Durante el bloque y 2 semanas más</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Autónomo</a></article></div>
 </div></section>
 
 <figure class="gym"><img src="img/gimnasio-vacio.jpg" alt="Gimnasio en un altillo de madera, con rack, mancuernas y barras" loading="lazy" width="2016" height="1512"><figcaption class="mono">The Uphill Space, Bariloche, Patagonia Argentina. Espacio privado.</figcaption></figure>
