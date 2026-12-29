@@ -15,16 +15,16 @@
 if((!location.hash||location.hash==='#inicio')&&!matchMedia('(prefers-reduced-motion:reduce)').matches){
   document.documentElement.classList.add('carga');setTimeout(()=>document.documentElement.classList.remove('carga'),12000)}
 </script>
-<link rel="icon" href="icono.svg" type="image/svg+xml">
+<link rel="icon" href="icono-2.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@118,900&family=Jost:wght@500&family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@24,700&family=Jost:wght@500&family=Geist:wght@400..600&family=Geist+Mono:wght@400..500&display=swap">
 <style>
 :root{color-scheme:light;--rock:#24221F;--bone:#F3F4F5;--bg:#DEDEDC;--ink:#1F1E1C;--soft:#57534D;--line:#A3A19C;--ice:#A9C3DA;--blue:#1F4F86;--g:max(5vw,20px);--mono:"DM Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;background:var(--rock)}
 body{margin:0;color:var(--ink);font:500 17px/1.5 "Space Grotesk",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p,dl,dd{margin:0}
-h1,h2,h3{font-family:Archivo,"Arial Black",sans-serif;font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;line-height:1;text-wrap:balance}
+h1,h2,h3{font-family:"Arial Black",sans-serif;font-weight:900;font-stretch:118%;text-transform:uppercase;letter-spacing:-.015em;line-height:1;text-wrap:balance}
 h2{font-size:clamp(34px,5.4vw,76px)}
 a{color:inherit}
 .mono,.alt,nav a,dt,summary::after{font-family:var(--mono)}
@@ -34,7 +34,7 @@ a{color:inherit}
 
 /* navegación: barra fija con secciones y desnivel acumulado */
 .bar{position:fixed;z-index:5;inset:0 0 auto;height:60px;display:flex;align-items:center;gap:28px;padding-inline:var(--g);background:var(--rock);color:var(--bone)}
-.brand{margin-right:auto;font:900 18px/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+.brand{display:flex;align-items:center;gap:12px;margin-right:auto;font:700 21px/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;text-decoration:none;white-space:nowrap}.brand svg{display:block;flex:none;width:36px;height:auto}
 .bar nav{display:flex;gap:4px}
 .bar nav a{display:flex;align-items:center;min-height:44px;padding:0 9px;font-size:15px;text-decoration:none;white-space:nowrap;color:#C9C6BF}
 .bar nav a:hover{color:#fff}.bar nav a[aria-current]{color:var(--ice);text-decoration:underline;text-underline-offset:7px;text-decoration-thickness:2px}
@@ -109,7 +109,7 @@ details p{max-width:42em;padding-bottom:22px}
 .contact .mono{position:absolute;left:0;bottom:26px;margin:0;font-size:14px}
 
 @media(max-width:1179px){
-  .bar{gap:12px}.brand{font-size:16px}.alt{font-size:15px;min-width:0}
+  .bar{gap:12px}.brand{font-size:19px;gap:9px}.brand svg{width:32px}.alt{font-size:15px;min-width:0}
   .menu{display:block;min-height:44px;padding:0 14px;border:0;background:var(--bone);color:var(--ink);font:500 15px var(--mono);cursor:pointer}
   .bar nav{display:none;position:absolute;top:60px;left:0;right:0;padding:8px calc(var(--g) - 10px) 16px;background:var(--rock)}
   .bar.on nav{display:block}
@@ -138,7 +138,6 @@ h2,.me h2,.contact h2{font-size:clamp(36px,4.2vw,62px)}
 .contact .acts .alt{font-weight:400;min-width:0}
 .bar{background:none;height:64px}.bar.lt{background:var(--bg);color:var(--ink)}
 .bar>i,#alt{display:none}
-/* el logo queda igual que en v3: no tocar .brand */
 .mono,.bar nav a,dt,.steps .mono,.ex small,.gym figcaption,.contact .mono{font-family:var(--mono)!important;font-size:12.5px!important;font-weight:400;letter-spacing:.09em;text-transform:uppercase}
 .contact .mono,.gym figcaption{letter-spacing:.04em;text-transform:none;font-size:14px!important}
 .bar nav a{color:inherit;opacity:.9}.bar nav a:hover{color:inherit;opacity:1}.bar nav a[aria-current]{color:inherit;opacity:1;text-decoration-thickness:1px}
@@ -241,9 +240,9 @@ dt,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-current]{color:var(
 .loader .aca{fill:var(--bone);stroke:var(--rock);stroke-width:2.5}
 .loader .metros{display:flex;align-items:baseline;justify-content:space-between;margin:0;font:500 calc(var(--w)*.12)/1 var(--head);letter-spacing:-.03em;font-variant-numeric:tabular-nums}
 .loader .metros small{font:400 12.5px var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--ice)}
-.loader .logo{position:relative;margin:0;width:var(--w);font:900 calc(var(--w)/12)/1 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;white-space:nowrap}
+.loader .logo{position:relative;margin:0;width:var(--w);font:700 calc(var(--w)/7.7)/1 "Bricolage Grotesque",sans-serif;letter-spacing:-.02em;white-space:nowrap}
 .loader .logo,.loader .metros{opacity:0;transition:opacity .25s}.loader.letras :is(.logo,.metros){opacity:1}
-.loader .logo span{display:block;opacity:.2}.loader .logo b{position:absolute;inset:0;font-weight:900;clip-path:inset(-10% calc(100% - var(--p,0)*100%) -10% 0)}
+.loader .logo span{display:block;opacity:.2}.loader .logo b{position:absolute;inset:0;font-weight:700;clip-path:inset(-10% calc(100% - var(--p,0)*100%) -10% 0)}
 @media(max-height:480px){.carga .loader,.loader.fuera{--w:min(52vw,76vh)}}
 </style>
 </head>
@@ -255,7 +254,7 @@ dt,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-current]{color:var(
 </div>
 <canvas id="map" aria-hidden="true"></canvas>
 <div class="bar" id="rail">
-  <a class="brand" href="#inicio">The Uphill Space</a>
+  <a class="brand" href="#inicio"><svg viewBox="4 14 187 173" aria-hidden="true"><path d="M173.2 113.6C177.6 119.4 180.9 126.1 182.3 133.3C183.8 140.5 183.3 148.2 180.0 154.8C176.8 161.3 170.9 166.2 164.5 169.8C158.2 173.5 151.3 176.1 144.2 177.9C137.1 179.8 129.6 180.7 122.4 179.4C115.2 178.2 108.7 174.6 102.2 171.2C95.7 167.8 88.5 165.0 81.3 166.0C74.0 167.0 67.4 170.7 60.5 173.0C53.6 175.3 46.0 176.2 38.9 174.4C31.8 172.6 25.3 168.6 20.4 163.1C15.6 157.6 12.6 150.6 11.9 143.3C11.1 136.0 12.1 128.6 14.4 121.6C16.7 114.7 20.4 108.2 24.9 102.5C29.5 96.7 34.9 91.7 40.0 86.5C45.1 81.3 49.9 75.5 52.7 68.8C55.5 62.0 56.3 54.6 57.6 47.4C58.9 40.2 60.9 32.7 66.2 27.7C71.6 22.7 79.4 21.1 86.7 21.6C94.0 22.1 101.1 24.4 107.5 27.9C113.9 31.5 119.6 36.3 124.2 42.0C128.9 47.6 132.3 54.2 135.2 60.9C138.1 67.7 140.5 74.6 144.0 81.0C147.5 87.4 152.3 93.1 157.6 98.1C163.0 103.1 168.7 107.8 173.2 113.6z" fill="none" stroke="currentColor" stroke-width="8.5"/><path d="M139.0 113.3C141.0 116.6 142.4 120.4 142.8 124.3C143.2 128.2 142.5 132.3 140.6 135.7C138.7 139.2 135.7 141.9 132.4 144.1C129.1 146.3 125.5 147.9 121.8 149.1C118.0 150.2 114.0 150.8 110.1 150.4C106.2 149.9 102.5 148.5 98.8 147.2C95.0 146.0 91.2 144.9 87.2 145.0C83.3 145.0 79.5 146.0 75.5 146.5C71.6 147.0 67.6 146.9 63.9 145.6C60.2 144.3 56.9 141.9 54.5 138.8C52.1 135.7 50.5 131.9 50.0 128.0C49.5 124.1 49.9 120.1 51.0 116.3C52.0 112.5 53.8 109.0 56.0 105.7C58.2 102.4 60.9 99.5 63.4 96.5C65.9 93.4 68.2 90.2 69.8 86.6C71.5 83.1 72.6 79.3 74.0 75.6C75.4 71.9 77.3 68.2 80.6 66.0C83.8 63.8 88.0 63.2 91.9 63.6C95.8 64.0 99.6 65.3 103.0 67.2C106.5 69.1 109.6 71.6 112.2 74.5C114.8 77.5 116.9 80.8 118.9 84.2C120.8 87.6 122.6 91.2 124.8 94.5C126.9 97.8 129.3 100.9 131.9 103.9C134.4 106.9 137.0 109.9 139.0 113.3z" fill="none" stroke="currentColor" stroke-width="8.5"/></svg>The Uphill Space</a>
   <nav id="nav" aria-label="Secciones"><a href="#inicio">Inicio</a><a href="#metodo">Cómo trabajo</a><a href="#filosofia">Filosofía</a><a href="#planes">Planes</a><a href="#yo">Quién soy</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a><i hidden></i></nav>
   <span class="alt" id="alt">+0 m</span>
   <button class="menu" id="menu" aria-expanded="false" aria-controls="nav">Menú</button>
@@ -340,7 +339,7 @@ if(document.documentElement.classList.contains('carga')){
   const t0=performance.now(),stop=new AbortController();let real=0,shown=0,prev=t0,ended=false,url='';
   done.setAttribute('d',way.getAttribute('d'));done.style.strokeDasharray=len+' '+len;
   // el logo aparece ya con su letra; si no llega en 1 s, con la del sistema
-  Promise.race([Promise.all(['900 20px Archivo','500 20px Jost'].map(f=>document.fonts.load(f))),new Promise(ok=>setTimeout(ok,1000))]).finally(()=>L.classList.add('letras'));
+  Promise.race([Promise.all(['700 20px "Bricolage Grotesque"','500 20px Jost'].map(f=>document.fonts.load(f))),new Promise(ok=>setTimeout(ok,1000))]).finally(()=>L.classList.add('letras'));
   const limit=setTimeout(()=>stop.abort(),10000);
   (async()=>{
     const r=await fetch('vid/'+climb.name+'.mp4',{signal:stop.signal});if(!r.ok)throw 0;
