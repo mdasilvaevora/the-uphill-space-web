@@ -70,8 +70,13 @@ button:hover{background:#183F6C}button:disabled{opacity:.6;cursor:default}
     </div>
     <div id="listo" tabindex="-1" hidden>
       <h2>Falta un paso: confirmá desde tu mail</h2>
-      <p class="lead">Te mandé un mail a <b id="a"></b>. Abrilo y confirmá, así quedás en la lista. Si no lo ves, fijate en Promociones o en spam.</p>
+      <p class="lead">Te mandé un mail a <b id="a"></b>. Abrilo y tocá el botón verde, así quedás en la lista. Puede llegar en inglés: el botón dice “Confirm your email”. Si no lo ves, fijate en Promociones o en spam.</p>
       <p><a href="/">Volver al sitio</a></p>
+    </div>
+    <div id="confirmado" tabindex="-1" hidden>
+      <h2>Listo, ya estás en la lista</h2>
+      <p class="lead">Te escribo una vez por mes. Te das de baja cuando quieras, desde cualquier envío.</p>
+      <p><a href="/">Ir al sitio</a></p>
     </div>
   </div>
 </main>
@@ -98,6 +103,8 @@ if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
 // Formulario de MailerLite: los dos números salen de la dirección "action" del código HTML que da MailerLite.
 const CUENTA='2892774',FORMULARIO='208194037167949351';
 const $=i=>document.getElementById(i),f=$('form');
+// MailerLite manda acá después de confirmar: /newsletter/?confirmado
+if(new URLSearchParams(location.search).has('confirmado')){$('alta').hidden=true;$('confirmado').hidden=false}
 const falla=t=>{$('error').innerHTML=t+' Si no, escribime por <a href="https://wa.me/5492944904137">WhatsApp</a>.';$('error').hidden=false};
 f.addEventListener('submit',async e=>{
   e.preventDefault();$('error').hidden=true;
