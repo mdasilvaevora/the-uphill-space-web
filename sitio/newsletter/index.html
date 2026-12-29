@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<title>Newsletter · The Uphill Space</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Un mail por mes sobre fuerza para deportes de montaña: un tema de entrenamiento, un ejercicio en video y lo nuevo de The Uphill Space.">
+<link rel="canonical" href="https://theuphillspace.com/newsletter/">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Newsletter de The Uphill Space"><meta property="og:description" content="Un mail por mes sobre fuerza para deportes de montaña.">
+<meta property="og:url" content="https://theuphillspace.com/newsletter/"><meta property="og:image" content="https://theuphillspace.com/img/compartir.jpg">
+<meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#24221F">
+<link rel="icon" href="/icono.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@118,900&family=Jost:wght@500&family=Geist:wght@400..600&display=swap">
+<style>
+:root{color-scheme:light;--rock:#24221F;--bone:#F4F2EC;--bg:#EFEDE6;--soft:#5F5A52;--blue:#1F4F86;--g:max(5vw,20px)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--rock);font:400 17px/1.6 Geist,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+/* granulado estándar de la marca, igual que en la portada del sitio */
+body::after{content:"";position:fixed;inset:0;z-index:4;pointer-events:none;background:url(/img/grano.png) 0 0/200px;opacity:.42}
+h1,h2,p{margin:0}
+h1,h2{font-family:Jost,Futura,"Century Gothic",sans-serif;font-weight:500;letter-spacing:-.025em;line-height:1.03;text-wrap:balance}
+a{color:inherit;text-underline-offset:5px}
+:focus-visible{outline:3px solid #5E93C4;outline-offset:3px}
+.brand{position:absolute;z-index:2;top:22px;left:var(--g);font:900 18px/1.2 Archivo,sans-serif;font-stretch:118%;text-transform:uppercase;text-decoration:none;white-space:nowrap}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100vh;min-height:100svh}
+.foto{order:2;position:relative}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+.txt{display:flex;flex-direction:column;justify-content:center;padding:96px clamp(28px,5vw,88px) 48px var(--g)}
+h1{font-size:clamp(40px,4.4vw,68px)}
+h2{font-size:clamp(34px,3.4vw,52px)}
+.txt p{max-width:31em}
+.lead{margin:18px 0 30px}
+form{max-width:440px}
+label{display:block;font-weight:600;margin-bottom:6px}
+input{display:block;width:100%;height:50px;margin-bottom:18px;padding:0 14px;border:1px solid #7A756B;border-radius:0;background:#fff;color:inherit;font:inherit}
+button{width:100%;min-height:54px;border:0;border-radius:0;background:var(--blue);color:#fff;font:600 17px Geist,Arial,sans-serif;cursor:pointer}
+button:hover{background:#183F6C}button:disabled{opacity:.6;cursor:default}
+.chico{margin-top:14px;font-size:15px;line-height:1.5;color:var(--soft)}
+.error{margin-top:14px;font-weight:600;color:#9C2B1F}
+[hidden]{display:none!important}
+@media(max-width:820px){
+  .brand{color:var(--bone);top:18px}
+  main{grid-template-columns:minmax(0,1fr);grid-template-rows:38svh auto}
+  .foto{order:0}.foto img{object-position:50% 9%}
+  .txt{justify-content:flex-start;padding:30px var(--g) 44px}
+  .lead{margin:14px 0 24px}form{max-width:none}
+}
+</style>
+</head>
+<body>
+<a class="brand" href="/">The Uphill Space</a>
+<main>
+  <div class="foto"><picture><source media="(max-width:820px)" srcset="/vid/cierre-d.jpg"><img src="/vid/cierre-m.jpg" alt=""></picture></div>
+  <div class="txt">
+    <div id="alta">
+      <h1>Un mail por mes sobre fuerza para la montaña</h1>
+      <p class="lead">Un tema de entrenamiento, un ejercicio en video y lo nuevo de The Uphill Space.</p>
+      <form id="form" method="post">
+        <label for="nombre">Nombre</label>
+        <input id="nombre" name="fields[name]" autocomplete="given-name" required maxlength="80">
+        <label for="mail">Mail</label>
+        <input id="mail" name="fields[email]" type="email" autocomplete="email" inputmode="email" required maxlength="160">
+        <button id="enviar">Sumarme</button>
+        <p class="error" id="error" role="alert" hidden></p>
+        <p class="chico">Te va a llegar un mail para confirmar. Te das de baja cuando quieras, desde cualquier envío.</p>
+      </form>
+      <noscript><p class="error">Para anotarte hace falta JavaScript. Si no, escribime por <a href="https://wa.me/5492944904137">WhatsApp</a>.</p></noscript>
+    </div>
+    <div id="listo" tabindex="-1" hidden>
+      <h2>Falta un paso: confirmá desde tu mail</h2>
+      <p class="lead">Te mandé un mail a <b id="a"></b>. Abrilo y confirmá, así quedás en la lista. Si no lo ves, fijate en Promociones o en spam.</p>
+      <p><a href="/">Volver al sitio</a></p>
+    </div>
+  </div>
+</main>
+<script>
+{
+// Formulario de MailerLite: los dos números salen de la dirección "action" del código HTML que da MailerLite.
+const CUENTA='',FORMULARIO='';
+const $=i=>document.getElementById(i),f=$('form');
+const falla=t=>{$('error').innerHTML=t+' Si no, escribime por <a href="https://wa.me/5492944904137">WhatsApp</a>.';$('error').hidden=false};
+f.addEventListener('submit',async e=>{
+  e.preventDefault();$('error').hidden=true;
+  if(!CUENTA||!FORMULARIO)return falla('La lista todavía no está abierta.');
+  const d=new FormData(f);d.append('ml-submit','1');d.append('anticsrf','true');
+  $('enviar').disabled=true;$('enviar').textContent='Enviando…';
+  try{
+    const r=await fetch(`https://assets.mailerlite.com/jsonp/${CUENTA}/forms/${FORMULARIO}/subscribe`,{method:'POST',body:d});
+    const j=await r.json();if(!r.ok||!j.success)throw 0;
+    $('a').textContent=$('mail').value;$('alta').hidden=true;$('listo').hidden=false;$('listo').focus();
+  }catch{falla('No se pudo enviar. Revisá el mail y probá de nuevo.')}
+  $('enviar').disabled=false;$('enviar').textContent='Sumarme';
+});
+}
+</script>
+</body>
+</html>
