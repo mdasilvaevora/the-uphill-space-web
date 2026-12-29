@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <title>Newsletter · The Uphill Space</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="Un mail por mes sobre fuerza para deportes de montaña: un tema de entrenamiento, discutimos un ejercicio y novedades del gimnasio.">
+<meta name="description" content="Newsletter de fuerza para deportes de montaña, un mail por mes: un tema de entrenamiento, discutimos un ejercicio y novedades del gimnasio.">
 <link rel="canonical" href="https://theuphillspace.com/newsletter/">
 <meta property="og:type" content="website"><meta property="og:locale" content="es_AR">
-<meta property="og:title" content="Newsletter de The Uphill Space"><meta property="og:description" content="Un mail por mes sobre fuerza para deportes de montaña.">
+<meta property="og:title" content="Newsletter de The Uphill Space"><meta property="og:description" content="Fuerza para deportes de montaña. Un mail por mes.">
 <meta property="og:url" content="https://theuphillspace.com/newsletter/"><meta property="og:image" content="https://theuphillspace.com/img/compartir.jpg">
 <meta name="twitter:card" content="summary_large_image"><meta name="theme-color" content="#24221F">
 <link rel="icon" href="/icono.svg" type="image/svg+xml">
@@ -31,7 +31,10 @@ main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:1
 h1{font-size:clamp(40px,4.4vw,68px)}
 h2{font-size:clamp(34px,3.4vw,52px)}
 .txt p{max-width:31em}
+.antes{margin-bottom:10px;font-weight:600;font-size:19px;line-height:1.3}
 .lead{margin:18px 0 30px;text-wrap:balance}
+/* Corta por idea, no a mitad de frase */
+.temas{font-size:20px;line-height:1.5;text-wrap:wrap}.temas span{display:inline-block}
 form{max-width:440px}
 label{display:block;font-weight:600;margin-bottom:6px}
 input{display:block;width:100%;height:50px;margin-bottom:18px;padding:0 14px;border:1px solid #7A756B;border-radius:0;background:#fff;color:inherit;font:inherit}
@@ -49,10 +52,10 @@ h2:focus{outline:0}
   .txt,.estado{display:contents}
   .foto,.cabeza{grid-area:1/1}
   .foto{order:0}.foto :is(img,video){object-position:50% 0}
-  .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,26,38,.3),rgba(20,26,38,0) 22%,rgba(20,26,38,.12) 36%,rgba(20,26,38,.72) 66%,rgba(20,26,38,.86))}
+  .foto::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(20,26,38,.3),rgba(20,26,38,0) 22%,rgba(20,26,38,.2) 32%,rgba(20,26,38,.62) 50%,rgba(20,26,38,.74) 66%,rgba(20,26,38,.86))}
   .cabeza{position:relative;z-index:1;display:flex;flex-direction:column;justify-content:flex-end;min-height:max(58svh,400px);padding:170px var(--g) 24px;color:var(--bone)}
   .cuerpo{grid-area:2/1;padding:24px var(--g) 44px}
-  .lead{margin:12px 0 0}form{max-width:none}
+  .lead{margin:12px 0 0}.temas{font-size:18px;line-height:1.45}.temas span{display:block}form{max-width:none}
 }
 </style>
 </head>
@@ -63,8 +66,9 @@ h2:focus{outline:0}
   <div class="txt">
     <div id="alta" class="estado">
       <div class="cabeza">
-      <h1>Un mail por mes sobre fuerza para la montaña</h1>
-      <p class="lead">Un tema de entrenamiento, discutimos un ejercicio y novedades del gimnasio.</p>
+      <p class="antes">Un mail por mes</p>
+      <h1>Newsletter:<br>fuerza para deportes de montaña</h1>
+      <p class="lead temas"><span>Un tema de entrenamiento,</span> <span>discutimos un ejercicio</span> <span>y novedades del gimnasio.</span></p>
       </div>
       <div class="cuerpo">
       <form id="form" method="post">
