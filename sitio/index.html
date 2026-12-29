@@ -209,9 +209,12 @@ dt,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-current]{color:var(
 .plans .main h3{font-size:clamp(38px,4.2vw,62px)}
 .plans .main dt{color:#C3D8EA}.plans .main dl div{border-color:#ffffff55}
 .plans .btn{margin-top:auto}
+/* presencial: debajo de los planes y pegado a la foto del gimnasio */
+.presencial{display:grid;grid-template-columns:minmax(0,1.28fr) minmax(0,1fr);gap:20px;margin-top:clamp(80px,9vw,130px)}.presencial .mono{margin-bottom:14px;color:var(--blue)}
+.presencial div+div p{font-size:clamp(19px,1.6vw,23px);line-height:1.45}.presencial div+div p+p{margin-top:14px}.presencial .btn{margin-top:22px}
 .plans .main .btn{align-self:flex-start;min-height:52px;padding:0 24px;background:#fff!important;color:var(--ink)!important;text-decoration:none}
 .plans .main .btn:hover{background:#E4ECF3!important}
-@media(max-width:720px){.plans{grid-template-columns:minmax(0,1fr)}.climb .said{padding-bottom:210px}.said ul{margin-top:54px}.said li{width:270px;padding:0 20px;font-size:22px}.said svg{left:-9%;width:118%}.said li:nth-child(3){margin-left:2%}#filosofia{overflow-x:clip}}
+@media(max-width:720px){.plans,.presencial{grid-template-columns:minmax(0,1fr)}.climb .said{padding-bottom:210px}.said ul{margin-top:54px}.said li{width:270px;padding:0 20px;font-size:22px}.said svg{left:-9%;width:118%}.said li:nth-child(3){margin-left:2%}#filosofia{overflow-x:clip}}
 /* pantallas de la app en celular: la explicación va arriba, para leerla sin pasar todo el teléfono */
 @media(max-width:720px){.phones figure{display:flex;flex-direction:column}.phones figcaption{order:-1;min-height:7em;margin-bottom:16px}.phones h3{margin-top:0}}
 /* prueba de la app */
@@ -291,9 +294,11 @@ dt,summary::after,.lt nav a[aria-current],.bar.lt nav a[aria-current]{color:var(
 <dialog class="demo" id="demo" aria-label="Prueba de The Uphill Space App"><button type="button" id="demo-x">Cerrar</button><iframe title="The Uphill Space App, con datos de ejemplo"></iframe></dialog>
 
 <section class="light" id="planes"><div class="wrap">
-  <h2>Dos formas de trabajar</h2>
+  <h2>Dos formas de trabajar online</h2>
   <p class="solo">Los dos son individuales: no son planes grupales ni rutinas generales. Los armo para vos, según tu deporte, tus objetivos y tu calendario.</p>
   <div class="plans"><article class="main"><h3>Personalizado</h3><p>Armo tu plan de cero, lo sigo todas las semanas y lo ajusto según cómo progresás.</p><dl><div><dt>Punto de partida</dt><dd>Tu ficha de alta y una entrevista</dd></div><div><dt>Seguimiento</dt><dd>Todas las semanas leo cómo te fue y ajusto lo necesario</dd></div><div><dt>Video</dt><dd>Me mandás videos de los ejercicios y te doy feedback</dd></div><div><dt>Contacto</dt><dd>Directo conmigo, respondo dentro de las 24 horas hábiles</dd></div><div><dt>Cierre</dt><dd>Un informe al terminar cada mes</dd></div><div><dt>Duración</dt><dd>Mes a mes, sin mínimo</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Personalizado</a></article><article class=""><h3>Autónomo</h3><p>Armo tu planificación de cero y la llevás adelante por tu cuenta.</p><dl><div><dt>Punto de partida</dt><dd>Tu ficha de alta y una entrevista</dd></div><div><dt>Duración</dt><dd>De 6 a 8 semanas</dd></div><div><dt>Seguimiento y ajustes</dt><dd>No incluye</dd></div><div><dt>Contacto</dt><dd>Me escribís por dudas puntuales</dd></div><div><dt>Acceso a la app</dt><dd>Mientras dura tu planificación y 2 semanas más</dd></div></dl><a class="btn" href="https://wa.me/5492944904137">Consultar por Autónomo</a></article></div>
+  <div class="presencial"><div><p class="mono">Tomo gente a partir de julio de 2027</p><h2>Presencial en Bariloche</h2></div>
+  <div><p>Entrenamiento de fuerza para deportes de montaña en mi gimnasio, conmigo al lado.</p><p>Si te interesa, escribime y lo hablamos.</p><a class="btn" href="https://wa.me/5492944904137">Consultar por Presencial</a></div></div>
 </div></section>
 
 <figure class="gym"><img src="img/gimnasio-vacio.jpg" alt="Gimnasio en un altillo de madera, con rack, mancuernas y barras" loading="lazy" width="2016" height="1512"><figcaption class="mono">The Uphill Space, Bariloche, Patagonia Argentina. Espacio privado.</figcaption></figure>
